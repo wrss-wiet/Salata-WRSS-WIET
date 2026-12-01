@@ -12,18 +12,13 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-# Build arguments for frontend configuration
-ARG VUE_APP_POSTHOG_API_KEY=""
-ARG VUE_APP_GOOGLE_CLIENT_ID=""
-ARG VUE_APP_MICROSOFT_CLIENT_ID=""
-
-ENV VUE_APP_POSTHOG_API_KEY=$VUE_APP_POSTHOG_API_KEY
-ENV VUE_APP_GOOGLE_CLIENT_ID=$VUE_APP_GOOGLE_CLIENT_ID
-ENV VUE_APP_MICROSOFT_CLIENT_ID=$VUE_APP_MICROSOFT_CLIENT_ID
-
 # Build the app and move to /build so it's not hidden by volume mount
-RUN npm run build && mv dist /build
+RUN npm run build
 
 # Output stage - just the dist folder
-FROM scratch AS dist
-COPY --from=builder /build /dist
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/nginx.conf
+EXPOSE 8080
+
+CMD ["nginx", "-g", "daemon off;"]

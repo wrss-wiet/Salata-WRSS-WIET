@@ -7,7 +7,7 @@
   >
     <v-card>
       <v-card-title class="tw-flex">
-        <div>Continue as guest</div>
+        <div>Kontynuuj jako gość</div>
         <v-spacer />
         <v-btn icon @click="$emit('input', false)">
           <v-icon>mdi-close</v-icon>
@@ -25,7 +25,7 @@
             v-model="name"
             @keyup.enter="submit"
             :rules="nameRules"
-            placeholder="Enter your name..."
+            placeholder="Wprowadź swoją nazwę..."
             autofocus
             hide-details="auto"
             autocomplete="off"
@@ -36,8 +36,8 @@
             v-model="email"
             @keyup.enter="submit"
             :rules="emailRules"
-            placeholder="Enter your email..."
-            hint="The event creator has requested your email. It will only be visible to them."
+            placeholder="Wpisz swój email..."
+            hint="Twórca wydarzenia poprosił o Twój e-mail. Będzie widoczny tylko dla niego."
             persistent-hint
             solo
           ></v-text-field>
@@ -49,7 +49,7 @@
               :dark="formValid"
               :disabled="!formValid"
             >
-              Continue
+              Kontynuuj
             </v-btn>
           </div>
         </v-form>
