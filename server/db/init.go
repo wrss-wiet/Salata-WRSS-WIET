@@ -39,7 +39,7 @@ func Init() func() {
 	}
 
 	// Define mongodb database + collections
-	Db = Client.Database("schej-it")
+	Db = Client.Database("salata-wiet")
 	EventsCollection = Db.Collection("events")
 	UsersCollection = Db.Collection("users")
 	DailyUserLogCollection = Db.Collection("dailyuserlogs")
