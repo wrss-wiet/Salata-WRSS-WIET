@@ -11,11 +11,13 @@ RUN npm ci
 
 # Copy source code
 COPY . .
+ARG VUE_APP_GOOGLE_CLIENT_ID=""
+ARG VUE_APP_MICROSOFT_CLIENT_ID=""
+ENV VUE_APP_GOOGLE_CLIENT_ID=$VUE_APP_GOOGLE_CLIENT_ID
+ENV VUE_APP_MICROSOFT_CLIENT_ID=$VUE_APP_MICROSOFT_CLIENT_ID
 
-# Build the app and move to /build so it's not hidden by volume mount
 RUN npm run build
 
-# Output stage - just the dist folder
 FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
