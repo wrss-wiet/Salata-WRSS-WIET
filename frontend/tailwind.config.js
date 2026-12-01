@@ -16,12 +16,12 @@ module.exports = {
     colors: {
       transparent: "transparent",
       current: "currentColor",
-      "pale-green": "#CDEBDC",
-      "light-green": "#29BC68",
-      "ligher-green": "#EBF7EF",
-      green: "#00994C",
-      "dark-green": "#1C7D45",
-      "darkest-green": "#007F36",
+      "pale-green": "#CFE6FF",
+      "light-green": "#63A4FF",
+      "ligher-green": "#E3F4FE",
+      green: "#1976D2",
+      "dark-green": "#1561AC",
+      "darkest-green": "#004BA0",
       "light-blue": "#53A2FF",
       blue: "#006BE8",
       orange: "#E5A800",
@@ -35,7 +35,7 @@ module.exports = {
       "very-dark-gray": "#4F4F4F",
       "light-gray": "#f3f4f6",
       "light-gray-stroke": "#dfdfdf",
-      "avail-green": colors.emerald, // The green used for marking availability
+      "avail-green": "#2196F3", // The green used for marking availability
       red: "#DB1616",
     },
     screens: {

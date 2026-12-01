@@ -22,7 +22,6 @@ import (
 	"schej.it/server/db"
 	"schej.it/server/logger"
 	"schej.it/server/routes"
-	"schej.it/server/services/gcloud"
 	"schej.it/server/slackbot"
 	"schej.it/server/utils"
 
@@ -76,6 +75,9 @@ func main() {
 	// Init router
 	router := gin.New()
 
+	//  Trust cloudflare
+	router.SetTrustedProxies([]string{"*"})
+
 	// Only read the client IP from X-Forwarded-For when the request comes from our reverse proxy,
 	// otherwise clients could spoof it (the IP is used for rate limiting)
 	if err := router.SetTrustedProxies(getTrustedProxies()); err != nil {
@@ -108,7 +110,7 @@ func main() {
 	// Cors
 	corsOrigins := os.Getenv("CORS_ORIGINS")
 	if corsOrigins == "" {
-		corsOrigins = "https://www.schej.it,https://schej.it,https://www.timeful.app,https://timeful.app,http://localhost:8080"
+		corsOrigins = "http://localhost:8080,https://salata.wiet.pl"
 	}
 	router.Use(cors.New(cors.Config{
 		AllowOrigins:     strings.Split(corsOrigins, ","),
@@ -122,10 +124,6 @@ func main() {
 	// Init database
 	closeConnection := db.Init()
 	defer closeConnection()
-
-	// Init google cloud stuff
-	closeTasks := gcloud.InitTasks()
-	defer closeTasks()
 
 	// Session
 	store := cookie.NewStore([]byte(os.Getenv("SESSION_SECRET")))
@@ -233,7 +231,7 @@ func noRouteHandler() gin.HandlerFunc {
 			event := db.GetEventByEitherId(eventId)
 
 			if event != nil {
-				title := fmt.Sprintf("%s - Timeful", event.Name)
+				title := fmt.Sprintf("%s - Sałata WRSS WIET", event.Name)
 				params["title"] = title
 				params["ogTitle"] = title
 

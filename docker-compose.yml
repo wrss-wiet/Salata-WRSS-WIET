@@ -27,7 +27,6 @@ services:
     env_file:
       - ./server/.env
     environment:
-      - LOCAL_FRONTEND_ON_BACKEND=true 
     volumes:
       - shared_dist:/frontend/dist
 

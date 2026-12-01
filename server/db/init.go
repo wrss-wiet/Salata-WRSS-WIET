@@ -25,17 +25,21 @@ var OtpCodesCollection *mongo.Collection
 
 func Init() func() {
 	// Establish mongodb connection
-	var ctx, cancel = context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel = context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	mongoURI := os.Getenv("MONGODB_URI")
+	mongoURI := os.Getenv("MONGO_URI")
 	if mongoURI == "" {
-		mongoURI = "mongodb://localhost"
+		mongoURI = "mongodb://localhost:27017"
 	}
 
 	Client, err := mongo.Connect(ctx, options.Client().ApplyURI(mongoURI))
 	if err != nil {
 		logger.StdErr.Panicln(err)
+	}
+
+	if err := Client.Ping(ctx, nil); err != nil {
+		logger.StdErr.Panicln("Failed to ping MongoDB:", err)
 	}
 
 	// Define mongodb database + collections
