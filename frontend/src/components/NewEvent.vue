@@ -406,11 +406,11 @@ w ciągu określonych dni.
                   </div>
                 </template>
               </v-checkbox>
-              <!-- <TimezoneSelector
+              <TimezoneSelector
                 v-model="timezone"
                 label="Strefa czasowa"
                 @input="trackTimezoneChange"
-              /> -->
+              />
             </div>
           </ExpandableSection>
         </div>

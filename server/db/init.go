@@ -25,7 +25,7 @@ var OtpCodesCollection *mongo.Collection
 
 func Init() func() {
 	// Establish mongodb connection
-	ctx, cancel = context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
 	mongoURI := os.Getenv("MONGO_URI")

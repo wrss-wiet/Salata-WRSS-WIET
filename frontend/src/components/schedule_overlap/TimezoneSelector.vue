@@ -1,42 +1,14 @@
-<!-- Allows user to change timezone -->
+<!-- Shows the fixed timezone (Europe/Warsaw); users cannot change it -->
 <template>
   <div
     class="tw-flex tw-items-center tw-justify-center"
     id="timezone-select-container"
   >
     <div :class="`tw-mr-2 tw-mt-px ${labelColor}`">{{ label }}</div>
-    <v-select
-      id="timezone-select"
-      :value="value"
-      @input="onChange"
-      :items="timezones"
-      :menu-props="{ auto: true }"
-      class="tw-z-20 -tw-mt-px tw-w-52 tw-text-sm"
-      dense
-      color="#219653"
-      item-color="green"
-      hide-details
-      item-text="label"
-      return-object
-    >
-      <template v-slot:item="{ item, on, attrs }">
-        <v-list-item v-bind="attrs" v-on="on">
-          <v-list-item-content>
-            <v-list-item-title>
-              {{ item.gmtString }} {{ item.label }}
-            </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-      </template>
-      <template v-slot:selection="{ item }">
-        <div class="v-select__selection v-select__selection--comma">
-          {{ item.gmtString }} {{ item.label }}
-        </div>
-      </template>
-    </v-select>
-    <v-btn v-if="timezoneModified" @click="resetTimezone" icon color="primary"
-      ><v-icon>mdi-refresh</v-icon></v-btn
-    >
+    <!-- Strefa czasowa jest zablokowana na Europe/Warsaw -->
+    <div id="timezone-select" class="tw-text-sm">
+      {{ value.gmtString }} {{ value.label }}
+    </div>
   </div>
 </template>
 
@@ -47,6 +19,8 @@ import utcPlugin from "dayjs/plugin/utc"
 import timezonePlugin from "dayjs/plugin/timezone"
 dayjs.extend(utcPlugin)
 dayjs.extend(timezonePlugin)
+
+const WARSAW_TIMEZONE = "Europe/Warsaw"
 
 export default {
   name: "TimezoneSelector",
@@ -59,25 +33,12 @@ export default {
   },
 
   created() {
-    if (localStorage["timezone"]) {
-      this.timezoneModified = true
-    }
-
-    if (this.value.value) return // Timezone has already been set
-
-    // Set timezone to localstorage timezone if localstorage is set
-    if (localStorage["timezone"]) {
-      this.$emit("input", JSON.parse(localStorage["timezone"]))
-      return
-    }
-
-    // Otherwise, set timezone to local timezone
-    this.$emit("input", this.getLocalTimezone())
+    // Zawsze Warszawa, niezależnie od strefy przeglądarki i wcześniejszych wyborów
+    this.applyWarsaw()
   },
 
   data() {
     return {
-      timezoneModified: false, // Whether the timezone has been modified from the local timezone
     }
   },
 
@@ -121,70 +82,42 @@ export default {
   },
 
   methods: {
-    /** Updates local storage and emits the new timezone */
-    onChange(val) {
-      localStorage["timezone"] = JSON.stringify(val)
-      this.$emit("input", val)
-      this.timezoneModified = true
-    },
-    /** Returns a timezone object for the local timezone */
-    getLocalTimezone() {
-      const localTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-
-      // Step 1: Exact match on spacetime-canonical name
-      let timezoneObject = this.timezones.find((t) => t.value === localTimezone)
-
-      if (!timezoneObject) {
-        // Step 2: Match by offsets at two reference dates (Jan + Jul)
-        // Distinguishes DST-observing zones from non-DST zones that share
-        // the same current offset (e.g. Europe/Belgrade vs Africa/Casablanca)
-        const janOffset = dayjs.tz("2024-01-15 12:00", localTimezone).utcOffset()
-        const julOffset = dayjs.tz("2024-07-15 12:00", localTimezone).utcOffset()
-
-        timezoneObject = this.timezones.find((t) => {
-          const tJan = dayjs.tz("2024-01-15 12:00", t.value).utcOffset()
-          const tJul = dayjs.tz("2024-07-15 12:00", t.value).utcOffset()
-          return tJan === janOffset && tJul === julOffset
-        })
+    /** Returns the timezone object for Europe/Warsaw at the reference date */
+    getWarsawTimezone() {
+      const offset = dayjs(this.effectiveReferenceDate)
+        .tz(WARSAW_TIMEZONE)
+        .utcOffset()
+      const hr = `${(offset / 60) ^ 0}:${
+        offset % 60 === 0 ? "00" : Math.abs(offset % 60)
+      }`
+      return {
+        value: WARSAW_TIMEZONE,
+        label: "Warszawa",
+        gmtString: `(GMT${hr.includes("-") ? hr : `+${hr}`})`,
+        offset,
       }
-
-      if (!timezoneObject) {
-        // Step 3: Final fallback — current offset only
-        const offset = dayjs(this.effectiveReferenceDate)
-          .tz(localTimezone)
-          .utcOffset()
-        timezoneObject = this.timezones.find((t) => t.offset === offset)
-      }
-
-      return timezoneObject
     },
-    /** Resets timezone to the local timezone and clears localstorage as well */
-    resetTimezone() {
-      this.$emit("input", this.getLocalTimezone())
-      localStorage.removeItem("timezone")
-      this.timezoneModified = false
+    /** Saves Warsaw to localStorage (read by date utils) and emits it */
+    applyWarsaw() {
+      const tz = this.getWarsawTimezone()
+      try {
+        localStorage["timezone"] = JSON.stringify(tz)
+      } catch (e) {}
+      if (
+        this.value?.value !== tz.value ||
+        this.value?.offset !== tz.offset
+      ) {
+        this.$emit("input", tz)
+      }
     },
   },
 
   watch: {
     referenceDate() {
-      if (!this.value?.value) {
-        return
-      }
-
-      const refreshedTimezone = this.timezones.find(
-        (timezone) => timezone.value === this.value.value
-      )
-
-      if (!refreshedTimezone || refreshedTimezone.offset === this.value.offset) {
-        return
-      }
-
-      if (localStorage["timezone"]) {
-        localStorage["timezone"] = JSON.stringify(refreshedTimezone)
-      }
-
-      this.$emit("input", refreshedTimezone)
+      this.applyWarsaw()
+    },
+    value(val) {
+      if (val?.value !== WARSAW_TIMEZONE) this.applyWarsaw()
     },
   },
 }
