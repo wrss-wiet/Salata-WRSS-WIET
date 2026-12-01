@@ -10,8 +10,6 @@ services:
     restart: always
     ports:
       - "8080:8080"
-    volumes:
-      - shared_dist:/usr/share/nginx/html
 
   backend:
     build:
@@ -19,23 +17,20 @@ services:
       dockerfile: Dockerfile
     container_name: salata-backend
     restart: always
-    ports:
-      - "3002:3002"
+    expose:
+      - "3002"
     depends_on:
-      - mongodb
-      - frontend
+      mongodb:
+        condition: service_healthy
     env_file:
       - ./server/.env
     environment:
-    volumes:
-      - shared_dist:/frontend/dist
+      - CORS_ORIGINS=https://salata.wiet.pl
 
   mongodb:
     image: mongo:7.0
     container_name: salata-mongodb
     restart: always
-    ports:
-      - "27017:27017"
     env_file:
       - ./server/.env
     volumes:
@@ -49,4 +44,3 @@ services:
 
 volumes:
   mongodb_data:
-  shared_dist:
