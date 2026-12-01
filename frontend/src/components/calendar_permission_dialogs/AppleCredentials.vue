@@ -4,7 +4,7 @@
       <div
         class="tw-text-md tw-flex tw-flex-row tw-items-center tw-justify-start tw-gap-2 tw-font-medium"
       >
-        Connect your
+        Połącz swój
         <div class="tw-flex tw-items-center tw-gap-1">
           <v-img
             class="-tw-mt-1 tw-flex-initial"
@@ -96,10 +96,10 @@ export default {
         })
         .catch((err) => {
           if (err.error === errors.InvalidCredentials) {
-            this.showError("Your Apple ID or app password is incorrect.")
+            this.showError("Nieprawidłowy Apple ID lub hasło aplikacji.")
           } else {
             this.showError(
-              "An error occurred while adding your Apple Calendar! Please try again later."
+              "Wystąpił błąd podczas dodawania Kalendarza Apple! Spróbuj ponownie później."
             )
           }
         })

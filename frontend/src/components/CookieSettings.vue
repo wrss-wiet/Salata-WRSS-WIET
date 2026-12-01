@@ -1,13 +1,13 @@
 <template>
   <div class="mx-auto tw-w-full md:tw-w-2/3 lg:tw-w-1/2 tw-px-5 tw-pt-10">
-    <h2 class="tw-mb-2.5 tw-text-xl tw-font-semibold">Cookie Preferences</h2>
+    <h2 class="tw-mb-2.5 tw-text-xl tw-font-semibold">Ustawienia plików cookie</h2>
     <div class="tw-mb-5 tw-flex tw-flex-col tw-gap-6">
       <div class="tw-rounded-lg tw-border tw-bg-white tw-p-5">
         <v-checkbox v-model="preferences.necessary" disabled>
           <template v-slot:label>
             <div>
               <strong class="tw-text-gray-800 tw-text-base tw-font-semibold">
-                Necessary Cookies
+                Niezbędne pliki cookie
               </strong>
             </div>
           </template>
@@ -16,9 +16,9 @@
           class="tw-text-gray-600 tw-mt-4 tw-pl-0 tw-text-sm tw-leading-relaxed md:tw-mt-0 md:tw-pl-8"
         >
           <p>
-            These cookies are essential for the website to function properly.
-            They enable basic features like page navigation, user
-            authentication, and form submissions.
+            Te pliki cookie są niezbędne do prawidłowego działania serwisu.
+            Umożliwiają podstawowe funkcje, takie jak nawigacja, logowanie
+            i wysyłanie formularzy.
           </p>
         </div>
       </div>
@@ -28,7 +28,7 @@
           <template v-slot:label>
             <div>
               <strong class="tw-text-gray-800 tw-text-base tw-font-semibold">
-                Analytics Cookies
+                Analityczne pliki cookie
               </strong>
             </div>
           </template>
@@ -37,13 +37,13 @@
           class="tw-text-gray-600 tw-mt-4 tw-pl-0 tw-text-sm tw-leading-relaxed md:tw-mt-0 md:tw-pl-8"
         >
           <p>
-            <strong>Services used:</strong> PostHog Analytics, Google Analytics
-            (via Google Tag Manager)
+            <strong>Używane usługi:</strong> PostHog Analytics, Google Analytics
+            (przez Google Tag Manager)
           </p>
           <p>
-            These cookies help us understand how visitors interact with our
-            website by collecting and reporting information anonymously. This
-            helps us improve our website's performance and user experience.
+            Te pliki cookie pomagają nam zrozumieć, jak użytkownicy korzystają
+            z serwisu, zbierając anonimowe informacje. Dzięki temu możemy
+            poprawiać jego działanie i wygodę użytkowania.
           </p>
         </div>
       </div>
@@ -54,7 +54,7 @@
             <template v-slot:label>
               <div>
                 <strong class="tw-text-gray-800 tw-text-base tw-font-semibold">
-                  Advertising Cookies
+                  Reklamowe pliki cookie
                 </strong>
               </div>
             </template>
@@ -63,12 +63,12 @@
         <div
           class="tw-text-gray-600 tw-mt-4 tw-pl-0 tw-text-sm tw-leading-relaxed md:tw-mt-0 md:tw-pl-8"
         >
-          <p><strong>Services used:</strong> Google AdSense</p>
+          <p><strong>Używane usługi:</strong> Google AdSense</p>
           <p>
-            These cookies are used to make advertising messages more relevant to
-            you. They may be set by our advertising partners through our site to
-            build a profile of your interests and show you relevant ads on other
-            sites.
+            Te pliki cookie służą do dopasowania reklam do Twoich zainteresowań.
+            Mogą być ustawiane przez naszych partnerów reklamowych, aby tworzyć
+            profil Twoich zainteresowań i wyświetlać dopasowane reklamy na innych
+            stronach.
           </p>
         </div>
       </div>
@@ -79,19 +79,19 @@
         @click="savePreferences"
         class="tw-rounded-md tw-bg-blue tw-px-4 tw-py-2 tw-text-sm tw-font-medium tw-text-white hover:tw-bg-light-blue"
       >
-        Save Preferences
+        Zapisz ustawienia
       </button>
       <button
         @click="acceptAll"
         class="tw-rounded-md tw-bg-green tw-px-4 tw-py-2 tw-text-sm tw-font-medium tw-text-white hover:tw-bg-dark-green"
       >
-        Accept All
+        Akceptuj wszystkie
       </button>
       <button
         @click="rejectAll"
         class="tw-rounded-md tw-px-4 tw-py-2 tw-text-sm tw-font-medium tw-text-white tw-bg-very-dark-gray"
       >
-        Reject All (except necessary)
+        Odrzuć wszystkie (oprócz niezbędnych)
       </button>
     </div>
   </div>

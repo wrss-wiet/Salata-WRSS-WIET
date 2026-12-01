@@ -177,14 +177,14 @@ w ciągu określonych dni.
                   solo
                   color="primary"
                 >
-                  <v-btn depressed v-show="!startOnMonday"> Sun </v-btn>
-                  <v-btn depressed> Mon </v-btn>
-                  <v-btn depressed> Tue </v-btn>
-                  <v-btn depressed> Wed </v-btn>
-                  <v-btn depressed> Thu </v-btn>
-                  <v-btn depressed> Fri </v-btn>
-                  <v-btn depressed> Sat </v-btn>
-                  <v-btn depressed v-show="startOnMonday"> Sun </v-btn>
+                  <v-btn depressed v-show="!startOnMonday"> Nd </v-btn>
+                  <v-btn depressed> Pn </v-btn>
+                  <v-btn depressed> Wt </v-btn>
+                  <v-btn depressed> Śr </v-btn>
+                  <v-btn depressed> Cz </v-btn>
+                  <v-btn depressed> Pt </v-btn>
+                  <v-btn depressed> Sb </v-btn>
+                  <v-btn depressed v-show="startOnMonday"> Nd </v-btn>
                 </v-btn-toggle>
               </v-input>
               <v-checkbox class="tw-mt-2" v-model="startOnMonday" hide-details>
@@ -402,7 +402,7 @@ w ciągu określonych dni.
                       type="number"
                       min="1"
                     ></v-text-field>
-                    <div>responses</div>
+                    <div>odpowiedziach</div>
                   </div>
                 </template>
               </v-checkbox>
@@ -642,7 +642,7 @@ export default {
       this.selectedDaysOfWeek = []
       this.notificationsEnabled = true
       this.daysOnly = false
-      this.selectedDateOption = "Specific dates"
+      this.selectedDateOption = this.dateOptions.SPECIFIC
       this.emails = []
       this.showAdvancedOptions = false
       this.blindAvailabilityEnabled = false

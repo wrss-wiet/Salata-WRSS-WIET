@@ -7,7 +7,7 @@
       class="tw-m-auto tw-flex tw-max-w-6xl tw-flex-col tw-items-center tw-justify-center sm:tw-flex-row"
     >
       <span>
-        Join our Discord community for updates, feedback, and support!
+        Dołącz do społeczności Timeful na Discordzie: nowości, opinie i pomoc!
       </span>
       <v-btn
         :href="discordUrl"
@@ -18,7 +18,7 @@
         small
         @click="trackDiscordClick"
       >
-        Join Discord
+        Dołącz do Discorda
       </v-btn>
     </div>
     <v-btn

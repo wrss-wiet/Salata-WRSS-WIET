@@ -32,11 +32,11 @@
 
             <div class="tw-my-2 tw-flex tw-items-center tw-gap-3">
               <v-divider />
-              <span class="tw-text-gray-500 tw-text-xs">or</span>
+              <span class="tw-text-gray-500 tw-text-xs">lub</span>
               <v-divider />
             </div>
             <div>
-              <div class="tw-mb-1 tw-text-sm tw-font-medium">Email address</div>
+              <div class="tw-mb-1 tw-text-sm tw-font-medium">Adres e-mail</div>
               <v-text-field
                 v-model="email"
                 class="tw-mb-2"
@@ -67,36 +67,36 @@
           <v-btn icon small @click="step = 'select'" class="tw-mr-1">
             <v-icon>mdi-arrow-left</v-icon>
           </v-btn>
-          What's your name?
+          Jak masz na imię?
         </v-card-title>
         <v-card-text>
           <p class="tw-text-gray-600 tw-mb-4 tw-text-sm">
-            We just need a couple details to set up your account.
+            Potrzebujemy tylko kilku informacji, aby założyć Twoje konto.
           </p>
-          <div class="tw-mb-1 tw-text-sm tw-font-medium">First name</div>
+          <div class="tw-mb-1 tw-text-sm tw-font-medium">Imię</div>
           <v-text-field
             v-model="firstName"
-            placeholder="First name"
+            placeholder="Imię"
             solo
             hide-details="auto"
             autofocus
             @keydown.enter="$refs.lastNameField && $refs.lastNameField.focus()"
             class="tw-mb-3"
           />
-          <div class="tw-mb-1 tw-text-sm tw-font-medium">Last name</div>
+          <div class="tw-mb-1 tw-text-sm tw-font-medium">Nazwisko</div>
           <v-text-field
             ref="lastNameField"
             v-model="lastName"
-            placeholder="Last name (optional)"
+            placeholder="Nazwisko (opcjonalnie)"
             solo
             hide-details="auto"
             @keydown.enter="submitOnboarding"
             class="tw-mb-3"
           />
-          <div class="tw-mb-1 tw-text-sm tw-font-medium">Email</div>
+          <div class="tw-mb-1 tw-text-sm tw-font-medium">E-mail</div>
           <v-text-field
             :value="email"
-            placeholder="Email..."
+            placeholder="E-mail..."
             solo
             hide-details="auto"
             disabled
@@ -110,7 +110,7 @@
             :disabled="!firstName.trim() || sending"
             @click="submitOnboarding"
           >
-            Continue
+            Dalej
           </v-btn>
         </v-card-text>
       </template>
@@ -126,17 +126,17 @@
           >
             <v-icon>mdi-arrow-left</v-icon>
           </v-btn>
-          Enter verification code
+          Wpisz kod weryfikacyjny
         </v-card-title>
         <v-card-text>
           <p class="tw-text-gray-600 tw-mb-4 tw-text-sm">
-            Enter the 6-digit code sent to
+            Wpisz 6-cyfrowy kod wysłany na adres
             <strong>{{ email }}</strong>
           </p>
-          <div class="tw-mb-1 tw-text-sm tw-font-medium">Verification code</div>
+          <div class="tw-mb-1 tw-text-sm tw-font-medium">Kod weryfikacyjny</div>
           <v-text-field
             v-model="otpCode"
-            placeholder="Enter 6-digit code..."
+            placeholder="Wpisz 6-cyfrowy kod..."
             solo
             hide-details="auto"
             maxlength="6"
@@ -152,7 +152,7 @@
             :disabled="otpCode.length !== 6 || verifying"
             @click="verifyOtp"
           >
-            Verify
+            Zweryfikuj
           </v-btn>
           <div class="tw-mt-3 tw-text-center">
             <v-btn
@@ -163,8 +163,8 @@
             >
               {{
                 resendCooldown > 0
-                  ? `Resend code (${resendCooldown}s)`
-                  : "Resend code"
+                  ? `Wyślij kod ponownie (${resendCooldown} s)`
+                  : "Wyślij kod ponownie"
               }}
             </v-btn>
           </div>
@@ -207,15 +207,15 @@ export default {
     validateEmail() {
       const email = this.email.trim()
       if (!email) {
-        this.emailError = "Please enter an email address."
+        this.emailError = "Wpisz adres e-mail."
         return false
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        this.emailError = "Please enter a valid email address."
+        this.emailError = "Wpisz poprawny adres e-mail."
         return false
       }
       if (email.includes("+")) {
-        this.emailError = "Email aliases with '+' are not allowed."
+        this.emailError = "Aliasy e-mail ze znakiem „+” są niedozwolone."
         return false
       }
       return true
@@ -237,7 +237,7 @@ export default {
           this.otpError = ""
         }
       } catch (err) {
-        this.emailError = "Something went wrong. Please try again."
+        this.emailError = "Coś poszło nie tak. Spróbuj ponownie."
       } finally {
         this.sending = false
       }
@@ -251,7 +251,7 @@ export default {
         this.otpCode = ""
         this.otpError = ""
       } catch (err) {
-        this.otpError = "Failed to send code. Please try again."
+        this.otpError = "Nie udało się wysłać kodu. Spróbuj ponownie."
       } finally {
         this.sending = false
       }
@@ -268,7 +268,7 @@ export default {
         this.otpCode = ""
         this.otpError = ""
       } catch (err) {
-        this.otpError = "Failed to resend code. Please try again."
+        this.otpError = "Nie udało się ponownie wysłać kodu. Spróbuj jeszcze raz."
       } finally {
         this.sending = false
       }
@@ -294,11 +294,11 @@ export default {
       } catch (err) {
         const errorCode = err?.parsed?.error
         if (errorCode === "otp-expired") {
-          this.otpError = "Code has expired. Please request a new one."
+          this.otpError = "Kod wygasł. Poproś o nowy."
         } else if (errorCode === "otp-too-many-attempts") {
-          this.otpError = "Too many attempts. Please request a new code."
+          this.otpError = "Zbyt wiele prób. Poproś o nowy kod."
         } else {
-          this.otpError = "Invalid code. Please try again."
+          this.otpError = "Nieprawidłowy kod. Spróbuj ponownie."
         }
       } finally {
         this.verifying = false

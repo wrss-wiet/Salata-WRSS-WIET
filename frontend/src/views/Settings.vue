@@ -154,7 +154,7 @@
               </div>
               <v-card-actions>
                 <v-spacer />
-                <v-btn text @click="deleteDialog = false">Cancel</v-btn>
+                <v-btn text @click="deleteDialog = false">Anuluj</v-btn>
                 <v-btn
                   text
                   color="error"

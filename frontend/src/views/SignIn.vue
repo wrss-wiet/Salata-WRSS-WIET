@@ -7,7 +7,7 @@
       <div class="tw-mb-8 tw-flex tw-justify-center">
         <router-link :to="{ name: 'landing' }">
           <v-img
-            alt="Timeful Logo"
+            alt="Sałata WRSS WIET"
             class="shrink tw-cursor-pointer"
             contain
             src="@/assets/timeful_logo_with_text.png"
@@ -22,11 +22,11 @@
         <template v-if="step === 'select'">
           <v-card-title class="tw-flex tw-flex-col tw-items-center tw-pb-0">
             <div class="tw-text-2xl tw-font-medium">
-              {{ isSignUp ? "Create an account" : "Welcome back" }}
+              {{ isSignUp ? "Załóż konto" : "Witaj ponownie" }}
             </div>
             <div class="tw-mt-1 tw-text-sm tw-font-normal tw-text-dark-gray">
               {{
-                isSignUp ? "Sign up to get started" : "Sign in to your account"
+                isSignUp ? "Zarejestruj się, aby zacząć" : "Zaloguj się na swoje konto"
               }}
             </div>
           </v-card-title>
@@ -45,7 +45,7 @@
                     src="@/assets/google_logo.svg"
                   />
                   <v-spacer />
-                  {{ isSignUp ? "Sign up with" : "Continue with" }} Google
+                  {{ isSignUp ? "Zarejestruj się przez" : "Kontynuuj przez" }} Google
                   <v-spacer />
                 </div>
               </v-btn>
@@ -62,25 +62,25 @@
                     src="@/assets/outlook_logo.svg"
                   />
                   <v-spacer />
-                  {{ isSignUp ? "Sign up with" : "Continue with" }} Outlook
+                  {{ isSignUp ? "Zarejestruj się przez" : "Kontynuuj przez" }} Outlook
                   <v-spacer />
                 </div>
               </v-btn>
 
               <div class="tw-my-2 tw-flex tw-items-center tw-gap-3">
                 <v-divider />
-                <span class="tw-text-xs tw-text-gray">or</span>
+                <span class="tw-text-xs tw-text-gray">lub</span>
                 <v-divider />
               </div>
 
               <div>
                 <div class="tw-mb-1 tw-text-sm tw-font-medium">
-                  Email address
+                  Adres e-mail
                 </div>
                 <v-text-field
                   v-model="email"
                   class="tw-mb-2"
-                  placeholder="Enter your email..."
+                  placeholder="Wpisz swój e-mail..."
                   type="email"
                   solo
                   hide-details="auto"
@@ -94,17 +94,17 @@
                   :disabled="sending"
                   @click="submitEmail"
                 >
-                  {{ isSignUp ? "Sign up with" : "Continue with" }} Email
+                  {{ isSignUp ? "Zarejestruj się przez" : "Kontynuuj przez" }} e-mail
                 </v-btn>
               </div>
             </div>
             <div class="tw-text-center tw-text-xs">
-              By continuing, you agree to our
+              Kontynuując, akceptujesz naszą
               <router-link
                 class="tw-text-blue"
                 :to="{ name: 'privacy-policy' }"
               >
-                privacy policy
+                politykę prywatności
               </router-link>
             </div>
           </v-card-text>
@@ -116,16 +116,16 @@
             <v-btn icon small @click="step = 'select'" class="tw-mr-1">
               <v-icon>mdi-arrow-left</v-icon>
             </v-btn>
-            What's your name?
+            Jak masz na imię?
           </v-card-title>
           <v-card-text>
             <p class="tw-mb-4 tw-text-sm tw-text-dark-gray">
-              We just need a couple details to set up your account.
+              Potrzebujemy tylko kilku informacji, aby założyć Twoje konto.
             </p>
-            <div class="tw-mb-1 tw-text-sm tw-font-medium">First name</div>
+            <div class="tw-mb-1 tw-text-sm tw-font-medium">Imię</div>
             <v-text-field
               v-model="firstName"
-              placeholder="First name"
+              placeholder="Imię"
               solo
               hide-details="auto"
               autofocus
@@ -134,20 +134,20 @@
               "
               class="tw-mb-3"
             />
-            <div class="tw-mb-1 tw-text-sm tw-font-medium">Last name</div>
+            <div class="tw-mb-1 tw-text-sm tw-font-medium">Nazwisko</div>
             <v-text-field
               ref="lastNameField"
               v-model="lastName"
-              placeholder="Last name (optional)"
+              placeholder="Nazwisko (opcjonalnie)"
               solo
               hide-details="auto"
               @keydown.enter="submitOnboarding"
               class="tw-mb-3"
             />
-            <div class="tw-mb-1 tw-text-sm tw-font-medium">Email</div>
+            <div class="tw-mb-1 tw-text-sm tw-font-medium">E-mail</div>
             <v-text-field
               :value="email"
-              placeholder="Email..."
+              placeholder="E-mail..."
               solo
               hide-details="auto"
               disabled
@@ -161,7 +161,7 @@
               :disabled="!firstName.trim() || sending"
               @click="submitOnboarding"
             >
-              Continue
+              Dalej
             </v-btn>
           </v-card-text>
         </template>
@@ -177,19 +177,19 @@
             >
               <v-icon>mdi-arrow-left</v-icon>
             </v-btn>
-            Enter verification code
+            Wpisz kod weryfikacyjny
           </v-card-title>
           <v-card-text>
             <p class="tw-mb-4 tw-text-sm tw-text-dark-gray">
-              Enter the 6-digit code sent to
+              Wpisz 6-cyfrowy kod wysłany na adres
               <strong>{{ email }}</strong>
             </p>
             <div class="tw-mb-1 tw-text-sm tw-font-medium">
-              Verification code
+              Kod weryfikacyjny
             </div>
             <v-text-field
               v-model="otpCode"
-              placeholder="Enter 6-digit code..."
+              placeholder="Wpisz 6-cyfrowy kod..."
               solo
               hide-details="auto"
               maxlength="6"
@@ -205,7 +205,7 @@
               :disabled="otpCode.length !== 6 || verifying"
               @click="verifyOtp"
             >
-              Verify
+              Zweryfikuj
             </v-btn>
             <div class="tw-mt-3 tw-text-center">
               <v-btn
@@ -216,8 +216,8 @@
               >
                 {{
                   resendCooldown > 0
-                    ? `Resend code (${resendCooldown}s)`
-                    : "Resend code"
+                    ? `Wyślij kod ponownie (${resendCooldown} s)`
+                    : "Wyślij kod ponownie"
                 }}
               </v-btn>
             </div>
@@ -229,19 +229,19 @@
         class="tw-mt-4 tw-rounded-xl tw-bg-light-gray-stroke/50 tw-py-4 tw-text-center tw-text-sm tw-text-dark-gray"
       >
         <template v-if="isSignUp">
-          Already have an account?
+          Masz już konto?
           <router-link
             class="tw-font-medium tw-text-green"
             :to="{ name: 'sign-in', query: $route.query }"
-            >Log in</router-link
+            >Zaloguj się</router-link
           >
         </template>
         <template v-else>
-          Don't have an account?
+          Nie masz konta?
           <router-link
             class="tw-font-medium tw-text-green"
             :to="{ name: 'sign-up', query: $route.query }"
-            >Sign up</router-link
+            >Zarejestruj się</router-link
           >
         </template>
       </div>
@@ -264,7 +264,7 @@ export default {
 
   metaInfo() {
     return {
-      title: this.isSignUp ? "Sign Up - Timeful" : "Sign In - Timeful",
+      title: this.isSignUp ? "Rejestracja - Sałata WRSS WIET" : "Logowanie - Sałata WRSS WIET",
     }
   },
 
@@ -303,15 +303,15 @@ export default {
     validateEmail() {
       const email = this.email.trim()
       if (!email) {
-        this.emailError = "Please enter an email address."
+        this.emailError = "Wpisz adres e-mail."
         return false
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        this.emailError = "Please enter a valid email address."
+        this.emailError = "Wpisz poprawny adres e-mail."
         return false
       }
       if (email.includes("+")) {
-        this.emailError = "Email aliases with '+' are not allowed."
+        this.emailError = "Aliasy e-mail ze znakiem „+” są niedozwolone."
         return false
       }
       return true
@@ -333,7 +333,7 @@ export default {
           this.otpError = ""
         }
       } catch (err) {
-        this.emailError = "Something went wrong. Please try again."
+        this.emailError = "Coś poszło nie tak. Spróbuj ponownie."
       } finally {
         this.sending = false
       }
@@ -347,7 +347,7 @@ export default {
         this.otpCode = ""
         this.otpError = ""
       } catch (err) {
-        this.otpError = "Failed to send code. Please try again."
+        this.otpError = "Nie udało się wysłać kodu. Spróbuj ponownie."
       } finally {
         this.sending = false
       }
@@ -364,7 +364,7 @@ export default {
         this.otpCode = ""
         this.otpError = ""
       } catch (err) {
-        this.otpError = "Failed to resend code. Please try again."
+        this.otpError = "Nie udało się ponownie wysłać kodu. Spróbuj jeszcze raz."
       } finally {
         this.sending = false
       }
@@ -394,11 +394,11 @@ export default {
       } catch (err) {
         const errorCode = err?.parsed?.error
         if (errorCode === "otp-expired") {
-          this.otpError = "Code has expired. Please request a new one."
+          this.otpError = "Kod wygasł. Poproś o nowy."
         } else if (errorCode === "otp-too-many-attempts") {
-          this.otpError = "Too many attempts. Please request a new code."
+          this.otpError = "Zbyt wiele prób. Poproś o nowy kod."
         } else {
-          this.otpError = "Invalid code. Please try again."
+          this.otpError = "Nieprawidłowy kod. Spróbuj ponownie."
         }
       } finally {
         this.verifying = false

@@ -35,7 +35,7 @@
           v-if="isPhone && !event.daysOnly"
           class="tw-flex tw-basis-full tw-items-center tw-gap-x-2 tw-py-4"
         >
-          Show
+          Pokaż
           <v-select
             :value="mobileNumDays"
             @input="$emit('update:mobileNumDays', $event)"
@@ -47,7 +47,7 @@
             dense
             hide-details
           />
-          at a time
+          naraz
         </div>
 
         <template v-if="state !== states.EDIT_AVAILABILITY && isPhone">
@@ -177,8 +177,8 @@ export default {
 
   data: () => ({
     mobileNumDaysOptions: [
-      { label: "3 days", value: 3 },
-      { label: "7 days", value: 7 },
+      { label: "3 dni", value: 3 },
+      { label: "7 dni", value: 7 },
     ],
     timeTypeOptions: [
       { label: "12h", value: timeTypes.HOUR12 },

@@ -141,7 +141,7 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn text @click="deleteDialog = false">Anuluj</v-btn>
-          <v-btn color="red darken-1" text @click="confirmDelete">Delete</v-btn>
+          <v-btn color="red darken-1" text @click="confirmDelete">Usuń</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -176,7 +176,7 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn text @click="closeFolderDialog">Cancel</v-btn>
+          <v-btn text @click="closeFolderDialog">Anuluj</v-btn>
           <v-btn color="primary" text @click="confirmFolderDialog">{{
             folderDialogConfirmText
           }}</v-btn>
@@ -309,7 +309,7 @@ export default {
         folders.push({
           id: "no-folder",
           type: "no-folder",
-          name: "No folder",
+          name: "Bez folderu",
           emptyMessage: "Brak sałat",
         })
       }
@@ -319,8 +319,8 @@ export default {
         folders.push({
           id: "archived",
           type: "archived",
-          name: "Archived",
-          emptyMessage: "No archived events",
+          name: "Archiwum",
+          emptyMessage: "Brak zarchiwizowanych sałat",
         })
       }
 

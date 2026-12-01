@@ -15,19 +15,19 @@
         v-bind="attrs"
         v-on="on"
       >
-        how to pronounce "schej"?
+        jak wymawiać „schej”?
       </span>
     </template>
     <v-card class="tw-p-3 tw-text-center">
       <div class="tw-text-left tw-text-sm">
-        Pronounced like "schedule" but shorter - "skej"
+        Wymawia się jak „schedule”, tylko krócej: „skej”
       </div>
       <div
         class="pronunciation-image-container tw-mt-3 tw-flex tw-items-center tw-justify-center"
       >
         <img
           :src="currentImageSrc"
-          alt="Schej pronunciation animation"
+          alt="Animacja wymowy słowa schej"
           class="pronunciation-animation-image"
         />
       </div>
@@ -36,7 +36,7 @@
           src="@/assets/audio/schej_pronunciation.mp3"
           type="audio/mpeg"
         />
-        Your browser does not support the audio element.
+        Twoja przeglądarka nie obsługuje odtwarzania dźwięku.
       </audio>
     </v-card>
   </v-menu>

@@ -2,7 +2,7 @@
   <v-dialog v-model="dialog" max-width="500px" content-class="tw-m-0">
     <v-card>
       <v-card-title>
-        <span class="tw-text-xl tw-font-medium">Import Timeful Event</span>
+        <span class="tw-text-xl tw-font-medium">Importuj wydarzenie Timeful</span>
         <v-spacer />
         <v-btn
           absolute
@@ -15,12 +15,12 @@
       </v-card-title>
       <v-card-text class="tw-text-very-dark-gray">
         <p class="tw-mb-4">
-          Paste a Timeful event URL from another instance to import it along
-          with all existing responses.
+          Wklej link do wydarzenia z innej instancji Timeful, aby je
+          zaimportować razem ze wszystkimi odpowiedziami.
         </p>
         <v-text-field
           v-model="url"
-          label="Event URL"
+          label="Link do wydarzenia"
           placeholder="https://timeful.app/e/abc123"
           outlined
           dense
@@ -31,14 +31,14 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn text @click="dialog = false" :disabled="loading">Cancel</v-btn>
+        <v-btn text @click="dialog = false" :disabled="loading">Anuluj</v-btn>
         <v-btn
           color="primary"
           :loading="loading"
           :disabled="!url.trim() || loading"
           @click="importEvent"
         >
-          Import
+          Importuj
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -94,7 +94,7 @@ export default {
       if (!this.url.trim() || this.loading) return
 
       if (this.isBlockedUrl(this.url.trim())) {
-        this.error = "Not allowed to import from this URL."
+        this.error = "Import z tego adresu jest niedozwolony."
         return
       }
 
@@ -107,14 +107,14 @@ export default {
         this.$store.dispatch("showInfo", "Event imported successfully!")
         this.$router.push(`/e/${result.shortId}`)
       } catch (e) {
-        const msg = e?.parsed?.error || "Failed to import event"
+        const msg = e?.parsed?.error || "Nie udało się zaimportować wydarzenia"
         const errorMessages = {
-          "invalid-url": "Invalid URL. Please enter a valid Timeful event URL.",
-          "remote-fetch-failed": "Could not reach the remote server.",
-          "remote-event-not-found": "Event not found on the remote server.",
-          "private-address": "Not allowed to import from this URL.",
+          "invalid-url": "Nieprawidłowy link. Wpisz poprawny link do wydarzenia Timeful.",
+          "remote-fetch-failed": "Nie udało się połączyć ze zdalnym serwerem.",
+          "remote-event-not-found": "Nie znaleziono wydarzenia na zdalnym serwerze.",
+          "private-address": "Import z tego adresu jest niedozwolony.",
           "remote-responses-failed":
-            "Event found but could not fetch responses from the remote server.",
+            "Znaleziono wydarzenie, ale nie udało się pobrać odpowiedzi ze zdalnego serwera.",
         }
         this.error = errorMessages[msg] || msg
       } finally {

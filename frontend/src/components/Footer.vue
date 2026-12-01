@@ -55,6 +55,7 @@
         <div class="tw-text-[10px] tw-opacity-60">
           © {{ new Date().getFullYear() }} WRSS WIET AGH. Wszelkie prawa zastrzeżone.
         </div>
+      </div>
     </div>
   </footer>
 </template>

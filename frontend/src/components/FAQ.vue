@@ -43,9 +43,8 @@
           >
             *
             <a @click.stop="$emit('signIn')" class="tw-text-green tw-underline"
-              >Sign in</a
-            >
-            to use this feature
+              >Zaloguj się</a
+            >, aby korzystać z tej funkcji
           </div>
         </div>
       </div>

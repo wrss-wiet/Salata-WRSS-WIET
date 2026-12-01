@@ -63,7 +63,7 @@
                       text
                       @click="exportCsvDialog.visible = false"
                       :disabled="exportCsvDialog.loading"
-                      >Cancel</v-btn
+                      >Anuluj</v-btn
                     >
                     <v-btn
                       text
@@ -85,7 +85,7 @@
           class="tw-mt-2 tw-text-sm tw-font-normal tw-text-dark-gray"
           :class="showIfNeededStar ? 'tw-visible' : 'tw-invisible'"
         >
-          * if needed
+          * w razie potrzeby
         </div>
       </template>
     </div>
@@ -263,14 +263,14 @@
         class="tw-col-span-full tw-mb-2 tw-mt-1 tw-text-sm tw-text-dark-gray"
         :class="showIfNeededStar ? 'tw-visible' : 'tw-invisible'"
       >
-        * if needed
+        * w razie potrzeby
       </div>
       <div
         v-if="!maxHeight && pendingUsers.length > 0"
         class="tw-mb-4 sm:tw-mb-6"
       >
         <div class="tw-mb-2 tw-flex tw-items-center tw-font-medium">
-          <div class="tw-mr-1 tw-text-lg">Pending</div>
+          <div class="tw-mr-1 tw-text-lg">Oczekujący</div>
           <div class="tw-font-normal">({{ pendingUsers.length }})</div>
         </div>
         <div>
@@ -472,10 +472,10 @@ export default {
         type: "datesToAvailable",
         types: [
           {
-            text: "Dates <> people available",
+            text: "Daty <> dostępne osoby",
             value: "datesToAvailable",
           },
-          { text: "Name <> dates available", value: "nameToDates" },
+          { text: "Osoba <> dostępne daty", value: "nameToDates" },
         ],
       },
       userToDelete: null,
@@ -705,9 +705,9 @@ export default {
             // Iterate through the responses and mark whether they are available or not
             for (const response of responses) {
               if (response.availability.has(curDate.getTime())) {
-                row.push("Available")
+                row.push("Dostępny")
               } else if (response.ifNeeded.has(curDate.getTime())) {
-                row.push("If needed")
+                row.push("W razie potrzeby")
               } else {
                 row.push("")
               }
@@ -722,7 +722,7 @@ export default {
         }
       } else if (this.exportCsvDialog.type === "nameToDates") {
         // Write CSV header
-        csv.push(["Name", "Date / Times available"])
+        csv.push(["Imię i nazwisko", "Dostępne daty / godziny"])
 
         // Iterate through the responses
         for (const response of responses) {
@@ -787,10 +787,10 @@ export default {
     async copyEmailToClipboard(email) {
       try {
         await navigator.clipboard.writeText(email)
-        this.showInfo("Email copied to clipboard!")
+        this.showInfo("E-mail skopiowany do schowka!")
       } catch (err) {
         console.error("Failed to copy email: ", err)
-        this.showError("Failed to copy email.")
+        this.showError("Nie udało się skopiować adresu e-mail.")
       }
     },
   },

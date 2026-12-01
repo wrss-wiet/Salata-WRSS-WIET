@@ -14,9 +14,9 @@
           <div
             class="tw-mb-5 tw-text-wrap tw-text-xl tw-font-medium tw-text-black"
           >
-            <template v-if="isOwner"> Share calendar availability </template>
+            <template v-if="isOwner"> Udostępnij dostępność z kalendarza </template>
             <template v-else>
-              Zaakceptować zaproszenie, aby udostępnić swoją dostępność w kalendarzu z "{{
+              Zaakceptuj zaproszenie, aby udostępnić swoją dostępność w kalendarzu z "{{
                 group.name
               }}"?
             </template>
@@ -73,7 +73,7 @@
         </v-card-text>
 
         <v-card-actions v-if="isOwner">
-          <v-btn class="tw-px-6" @click="goHome" text>Back</v-btn>
+          <v-btn class="tw-px-6" @click="goHome" text>Wstecz</v-btn>
           <v-spacer />
           <v-btn
             color="primary"

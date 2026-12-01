@@ -38,7 +38,7 @@
                   mdi-calendar-sync
                 </v-icon>
                 <v-spacer />
-                Autofill with ICS Calendar Feed
+                Uzupełnij z kalendarza ICS
                 <v-spacer />
               </div>
             </v-btn>

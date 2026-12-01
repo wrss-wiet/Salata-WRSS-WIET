@@ -14,14 +14,14 @@
         class="tw-hidden tw-text-very-dark-gray sm:tw-block"
       >
         <v-icon class="tw-mr-2 tw-text-lg">mdi-folder-plus</v-icon>
-        New folder
+        Nowy folder
       </v-btn>
       <div
         v-if="eventType.events.length > defaultNumEventsToShow"
         @click="toggleShowAll"
         class="tw-mt-2 tw-cursor-pointer tw-text-sm tw-font-normal tw-text-very-dark-gray sm:tw-hidden"
       >
-        Show {{ showAll ? "less" : "more"
+        Pokaż {{ showAll ? "mniej" : "więcej"
         }}<v-icon :class="showAll && 'tw-rotate-180'">mdi-chevron-down</v-icon>
       </div>
     </div>
@@ -30,7 +30,7 @@
       v-if="eventType.events.length === 0"
       class="tw-my-3 tw-text-very-dark-gray"
     >
-      {{ emptyText.length > 0 ? emptyText : "No events yet!" }}
+      {{ emptyText.length > 0 ? emptyText : "Brak sałat!" }}
     </div>
     <div
       v-else
@@ -66,7 +66,7 @@
         @click="toggleShowAll"
         class="tw-mt-4 tw-hidden tw-cursor-pointer tw-text-sm tw-text-very-dark-gray sm:tw-block"
       >
-        Show {{ showAll ? "less" : "more"
+        Pokaż {{ showAll ? "mniej" : "więcej"
         }}<v-icon :class="showAll && 'tw-rotate-180'">mdi-chevron-down</v-icon>
       </div>
     </div>

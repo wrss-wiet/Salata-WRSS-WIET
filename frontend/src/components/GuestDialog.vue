@@ -92,12 +92,12 @@ export default {
     submit() {
       // Set rules only on submit
       this.nameRules = [
-        (name) => !!name || "Name is required",
-        (name) => !this.respondents.includes(name) || "Name already taken",
+        (name) => !!name || "Imię jest wymagane",
+        (name) => !this.respondents.includes(name) || "To imię jest już zajęte",
       ]
       this.emailRules = [
-        (email) => !!email || "Email is required",
-        (email) => !!validateEmail(email) || "Invalid email",
+        (email) => !!email || "E-mail jest wymagany",
+        (email) => !!validateEmail(email) || "Nieprawidłowy adres e-mail",
       ]
 
       this.$nextTick(() => {
@@ -122,7 +122,7 @@ export default {
     name() {
       // Default rules before submitting
       this.nameRules = [
-        (name) => !this.respondents.includes(name) || "Name already taken",
+        (name) => !this.respondents.includes(name) || "To imię jest już zajęte",
       ]
     },
     email() {

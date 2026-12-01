@@ -485,8 +485,8 @@
                     "
                   >
                     <div class="tw-mt-2 tw-text-sm tw-text-dark-gray">
-                      Note: There's no time when all
-                      {{ respondents.length }} respondents are available.
+                      Uwaga: nie ma terminu, w którym wszyscy
+                      ({{ respondents.length }}) uczestnicy są dostępni.
                     </div>
                   </div>
                 </v-expand-transition>
@@ -542,19 +542,19 @@
           >
             <!-- Show section on the right depending on some if conditions -->
             <template v-if="isSignUp">
-              <div class="tw-mb-2 tw-text-lg tw-text-black">Slots</div>
+              <div class="tw-mb-2 tw-text-lg tw-text-black">Sloty</div>
               <div v-if="!isOwner" class="tw-mb-3 tw-flex tw-flex-col">
                 <div
                   class="tw-flex tw-flex-col tw-gap-1 tw-rounded-md tw-bg-light-gray tw-p-3 tw-text-xs tw-italic tw-text-dark-gray"
                 >
                   <div v-if="!authUser || alreadyRespondedToSignUpForm">
                     <a class="tw-underline" :href="`mailto:${event.ownerId}`"
-                      >Contact sign up creator</a
-                    >
-                    to edit your slot
+                      >Skontaktuj się z twórcą zapisów</a
+                    >,
+                    aby zmienić swój slot
                   </div>
                   <div v-if="event.blindAvailabilityEnabled">
-                    Responses are only visible to creator
+                    Odpowiedzi są widoczne tylko dla twórcy
                   </div>
                 </div>
               </div>
@@ -599,7 +599,7 @@
                       ? "Edytowanie"
                       : "Dodawanie"
                   }}
-                  dyspo jako
+                  dostępności jako
                   <div
                     v-if="curGuestId && canEditGuestName"
                     class="tw-group tw-mt-0.5 tw-flex tw-w-fit tw-cursor-pointer tw-items-center tw-gap-1"
@@ -616,7 +616,7 @@
                         ? `${authUser.firstName} ${authUser.lastName}`
                         : curGuestId?.length > 0
                         ? curGuestId
-                        : "a guest"
+                        : "gość"
                     }}
                   </span>
                   <v-dialog
@@ -625,11 +625,11 @@
                     content-class="tw-m-0"
                   >
                     <v-card>
-                      <v-card-title>Edit guest name</v-card-title>
+                      <v-card-title>Edytuj imię gościa</v-card-title>
                       <v-card-text>
                         <v-text-field
                           v-model="newGuestName"
-                          label="Guest name"
+                          label="Imię gościa"
                           autofocus
                           @keydown.enter="saveGuestName"
                           hide-details
@@ -638,10 +638,10 @@
                       <v-card-actions>
                         <v-spacer />
                         <v-btn text @click="editGuestNameDialog = false"
-                          >Cancel</v-btn
+                          >Anuluj</v-btn
                         >
                         <v-btn text color="primary" @click="saveGuestName"
-                          >Save</v-btn
+                          >Zapisz</v-btn
                         >
                       </v-card-actions>
                     </v-card>
@@ -684,13 +684,13 @@
                   >
                     <template v-slot:label>
                       <div class="tw-text-sm tw-text-black">
-                        Overlay availabilities
+                        Nakładaj dostępności
                       </div>
                     </template>
                   </v-switch>
 
                   <div class="tw-mt-2 tw-text-xs tw-text-dark-gray">
-                    View everyone's availability while inputting your own
+                    Widok dostępności wszystkich podczas wpisywania swojej
                   </div>
                 </div>
 
@@ -700,7 +700,7 @@
                   ref="optionsSection"
                 >
                   <ExpandableSection
-                    label="Options"
+                    label="Opcje"
                     :value="showEditOptions"
                     @input="toggleShowEditOptions"
                   >
@@ -717,13 +717,13 @@
                             v-on="on"
                             v-bind="attrs"
                           >
-                            Calendar options...
+                            Opcje kalendarza...
                           </v-btn>
                         </template>
 
                         <v-card>
                           <v-card-title class="tw-flex">
-                            <div>Calendar options</div>
+                            <div>Opcje kalendarza</div>
                             <v-spacer />
                             <v-btn icon @click="calendarOptionsDialog = false">
                               <v-icon>mdi-close</v-icon>
@@ -733,8 +733,8 @@
                             class="tw-flex tw-flex-col tw-gap-6 tw-pb-8 tw-pt-2"
                           >
                             <AlertText v-if="isGroup" class="-tw-mb-4">
-                              Calendar options will only updated for the current
-                              group
+                              Opcje kalendarza zostaną zmienione tylko dla tej
+                              grupy
                             </AlertText>
 
                             <BufferTimeSwitch
@@ -772,24 +772,24 @@
                         v-on="on"
                         class="tw-cursor-pointer tw-text-sm tw-text-red"
                       >
-                        {{ !isGroup ? "Delete availability" : "Leave group" }}
+                        {{ !isGroup ? "Usuń dostępność" : "Opuść grupę" }}
                       </span>
                     </template>
 
                     <v-card>
-                      <v-card-title>Are you sure?</v-card-title>
+                      <v-card-title>Czy na pewno?</v-card-title>
                       <v-card-text class="tw-text-sm tw-text-dark-gray"
-                        >Are you sure you want to
+                        >Czy na pewno chcesz
                         {{
                           !isGroup
-                            ? "delete your availability from this event?"
-                            : "leave this group?"
+                            ? "usunąć swoją dostępność z tej sałaty?"
+                            : "opuścić tę grupę?"
                         }}</v-card-text
                       >
                       <v-card-actions>
                         <v-spacer />
                         <v-btn text @click="deleteAvailabilityDialog = false"
-                          >Cancel</v-btn
+                          >Anuluj</v-btn
                         >
                         <v-btn
                           text
@@ -798,7 +798,7 @@
                             $emit('deleteAvailability')
                             deleteAvailabilityDialog = false
                           "
-                          >{{ !isGroup ? "Delete" : "Leave" }}</v-btn
+                          >{{ !isGroup ? "Usuń" : "Opuść" }}</v-btn
                         >
                       </v-card-actions>
                     </v-card>
@@ -2043,15 +2043,15 @@ export default {
       if (this.isPhone) {
         switch (this.state) {
           case this.isGroup && this.states.EDIT_AVAILABILITY:
-            return "Toggle which calendars are used. Tap and drag to edit your availability."
+            return "Wybierz, które kalendarze są używane. Dotknij i przeciągnij, aby zmienić swoją dostępność."
           case this.states.EDIT_AVAILABILITY:
-            const daysOrTimes = this.event.daysOnly ? "days" : "times"
+            const daysOrTimes = this.event.daysOnly ? "dni" : "godziny"
             if (this.availabilityType === availabilityTypes.IF_NEEDED) {
-              return `Tap and drag to add your "if needed" ${daysOrTimes} in yellow.`
+              return `Dotknij i przeciągnij, aby zaznaczyć ${daysOrTimes} „w razie potrzeby” (na żółto).`
             }
-            return `Tap and drag to add your "available" ${daysOrTimes} in green.`
+            return `Dotknij i przeciągnij, aby zaznaczyć ${daysOrTimes}, w których jesteś dostępny (na zielono).`
           case this.states.SCHEDULE_EVENT:
-            return "Tap and drag on the calendar to schedule a Google Calendar event during those times."
+            return "Dotknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie w Kalendarzu Google w tych godzinach."
           default:
             return ""
         }
@@ -2059,15 +2059,15 @@ export default {
 
       switch (this.state) {
         case this.isGroup && this.states.EDIT_AVAILABILITY:
-          return "Przełącz, które kalendarze są używane. Kliknij i przeciągnij żeby zmienić swoją dostępność"
+          return "Wybierz, które kalendarze są używane. Kliknij i przeciągnij, aby zmienić swoją dostępność."
         case this.states.EDIT_AVAILABILITY:
-          const daysOrTimes = this.event.daysOnly ? "days" : "times"
+          const daysOrTimes = this.event.daysOnly ? "dni" : "godziny"
           if (this.availabilityType === availabilityTypes.IF_NEEDED) {
-            return `Kliknij i przeciągnij, aby dodać "if needed" ${daysOrTimes} w kolorze zółtym.`
+            return `Kliknij i przeciągnij, aby zaznaczyć ${daysOrTimes} „w razie potrzeby” (na żółto).`
           }
-          return `Kliknij i przeciągnij, aby dodać "available" ${daysOrTimes} w kolorze zielonym.`
+          return `Kliknij i przeciągnij, aby zaznaczyć ${daysOrTimes}, w których jesteś dostępny (na zielono).`
         case this.states.SCHEDULE_EVENT:
-          return "CKliknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie Google Calendar w tych godzinach."
+          return "Kliknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie w Kalendarzu Google w tych godzinach."
         default:
           return ""
       }
@@ -2467,7 +2467,7 @@ export default {
         })
         .catch((err) => {
           this.showError(
-            "There was an error fetching availability! Please refresh the page."
+            "Wystąpił błąd podczas pobierania dostępności! Odśwież stronę."
           )
         })
     },
@@ -2902,7 +2902,7 @@ export default {
           this.signUpBlocksByDay.flat().length ===
         0
       ) {
-        this.showError("Please add at least one sign-up block!")
+        this.showError("Dodaj co najmniej jeden slot!")
         return false
       }
 
@@ -3504,7 +3504,7 @@ export default {
     async saveGuestName() {
       const newName = this.newGuestName.trim()
       if (newName.length === 0) {
-        this.showError("Guest name cannot be empty")
+        this.showError("Imię gościa nie może być puste")
         return
       }
       if (newName === this.curGuestId) {
@@ -3518,13 +3518,13 @@ export default {
         })
         // Store with event._id (current format used by guestNameKey)
         localStorage[this.guestNameKey] = newName
-        this.showInfo("Guest name updated successfully")
+        this.showInfo("Zmieniono imię gościa")
         this.editGuestNameDialog = false
         this.$emit("setCurGuestId", newName)
         this.refreshEvent()
       } catch (err) {
         const errorMessage =
-          err.parsed?.error || err.message || "Failed to update guest name"
+          err.parsed?.error || err.message || "Nie udało się zmienić imienia gościa"
         this.showError(errorMessage)
       }
     },
@@ -3605,13 +3605,13 @@ export default {
         url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
           this.event.name
         )}&dates=${start}/${end}&details=${encodeURIComponent(
-          "\n\nThis event was scheduled with Timeful: https://timeful.app/e/"
+          `\n\nZaplanowano w Sałacie WRSS WIET: ${window.location.origin}/e/`
         )}${eventId}&ctz=${this.curTimezone.value}&add=${emailsString}`
       } else {
         url = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(
           this.event.name
         )}&body=${encodeURIComponent(
-          "\n\nThis event was scheduled with Timeful: https://timeful.app/e/" +
+          `\n\nZaplanowano w Sałacie WRSS WIET: ${window.location.origin}/e/` +
             eventId
         )}&startdt=${startDate.toISOString()}&enddt=${endDate.toISOString()}&location=${encodeURIComponent(
           this.event.location || ""

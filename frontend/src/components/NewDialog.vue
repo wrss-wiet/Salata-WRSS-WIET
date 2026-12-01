@@ -114,9 +114,9 @@ export default {
     return {
       tab: this.type,
       tabs: [
-        { title: "Event", type: "event" },
-        { title: "Sign up form", type: "signup" },
-        { title: "Availability group", type: "group" },
+        { title: "Sałata", type: "event" },
+        { title: "Zapisy", type: "signup" },
+        { title: "Grupa dostępności", type: "group" },
       ],
 
       unsavedChangesDialog: false,
@@ -157,22 +157,22 @@ export default {
       immediate: true,
       handler() {
         this.tabs = [
-          { title: "Event", type: "event" },
-          { title: "Sign up form", type: "signup" },
+          { title: "Sałata", type: "event" },
+          { title: "Zapisy", type: "signup" },
         ]
         if (this.groupsEnabled) {
-          this.tabs.push({ title: "Availability group", type: "group" })
+          this.tabs.push({ title: "Grupa dostępności", type: "group" })
         }
       },
     },
     signUpFormEnabled: {
       immediate: true,
       handler() {
-        this.tabs = [{ title: "Event", type: "event" }]
+        this.tabs = [{ title: "Sałata", type: "event" }]
         if (this.signUpFormEnabled) {
-          this.tabs.push({ title: "Sign up form", type: "signup" })
+          this.tabs.push({ title: "Zapisy", type: "signup" })
         }
-        this.tabs.push({ title: "Availability group", type: "group" })
+        this.tabs.push({ title: "Grupa dostępności", type: "group" })
       },
     },
     value: {

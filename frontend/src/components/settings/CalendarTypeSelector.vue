@@ -3,7 +3,7 @@
     <v-expand-transition>
       <div v-show="state === states.PICK_CALENDAR">
         <v-card-title class="tw-px-0 tw-pt-0"
-          >Choose a calendar provider</v-card-title
+          >Wybierz dostawcę kalendarza</v-card-title
         >
         <v-card-text class="tw-p-0">
           <div class="tw-flex tw-flex-col tw-gap-2">
@@ -16,7 +16,7 @@
                   src="@/assets/google_logo.svg"
                 />
                 <v-spacer />
-                Google Calendar
+                Kalendarz Google
                 <v-spacer />
               </div>
             </v-btn>
@@ -29,7 +29,7 @@
                   src="@/assets/apple_logo.svg"
                 />
                 <v-spacer />
-                Apple Calendar
+                Kalendarz Apple
                 <v-spacer />
               </div>
             </v-btn>
@@ -42,7 +42,7 @@
                   src="@/assets/outlook_logo.svg"
                 />
                 <v-spacer />
-                Outlook Calendar
+                Kalendarz Outlook
                 <v-spacer />
               </div>
             </v-btn>
@@ -55,7 +55,7 @@
                   mdi-calendar-sync
                 </v-icon>
                 <v-spacer />
-                ICS Calendar Feed
+                Kalendarz ICS (link)
                 <v-spacer />
               </div>
             </v-btn>

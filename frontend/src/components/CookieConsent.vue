@@ -6,7 +6,7 @@
     <div
       class="tw-flex tw-items-center tw-justify-between tw-px-4 tw-pt-4 tw-font-medium"
     >
-      <h3>We value your privacy</h3>
+      <h3>Szanujemy Twoją prywatność</h3>
       <button
         @click="showBanner = false"
         class="tw-text-gray-400 hover:tw-bg-gray-100 hover:tw-text-gray-700 tw-flex tw-h-6 tw-w-6 tw-cursor-pointer tw-items-center tw-justify-center tw-rounded tw-border-0 tw-bg-transparent tw-p-0 tw-text-xl tw-transition-all tw-duration-200"
@@ -18,8 +18,8 @@
     <p
       class="tw-text-gray-600 tw-m-0 tw-px-4 tw-py-2 tw-text-xs tw-leading-tight"
     >
-      We use cookies for analytics to improve our product. Choose your
-      preferences below.
+      Używamy plików cookie do analityki, aby ulepszać serwis. Wybierz
+      swoje preferencje poniżej.
     </p>
 
     <v-expand-transition>
@@ -30,7 +30,7 @@
         <v-checkbox v-model="preferences.necessary" disabled hide-details>
           <template v-slot:label>
             <span class="tw-text-gray-700 tw-flex-1 tw-text-sm tw-font-medium"
-              >Essential</span
+              >Niezbędne</span
             >
           </template>
         </v-checkbox>
@@ -38,14 +38,14 @@
         <v-checkbox v-model="preferences.analytics" hide-details>
           <template v-slot:label>
             <span class="tw-text-gray-700 tw-flex-1 tw-text-sm tw-font-medium"
-              >Analytics</span
+              >Analityczne</span
             >
           </template>
         </v-checkbox>
 
         <!-- <v-checkbox v-model="preferences.advertising" hide-details>
         <template v-slot:label>
-          <span class="tw-flex-1 tw-text-gray-700 tw-font-medium tw-text-sm">Advertising</span>
+          <span class="tw-flex-1 tw-text-gray-700 tw-font-medium tw-text-sm">Reklamowe</span>
         </template>
       </v-checkbox> -->
       </div>
@@ -60,13 +60,13 @@
           @click="showCustomizeSection = !showCustomizeSection"
           class="tw-w-full tw-flex-1 tw-cursor-pointer tw-rounded-md tw-border tw-border-solid tw-border-gray tw-bg-white tw-px-3 tw-py-2 tw-text-xs tw-font-medium tw-text-very-dark-gray sm:tw-w-auto"
         >
-          Customize
+          Dostosuj
         </button>
         <button
           @click="acceptAll"
           class="tw-w-full tw-flex-1 tw-cursor-pointer tw-rounded-md tw-bg-green tw-px-3 tw-py-2 tw-text-xs tw-font-medium tw-text-white sm:tw-w-auto"
         >
-          Accept all
+          Akceptuj wszystkie
         </button>
       </div>
       <button
@@ -74,7 +74,7 @@
         @click="acceptSelected"
         class="tw-w-full tw-flex-1 tw-cursor-pointer tw-rounded-md tw-bg-blue tw-px-3 tw-py-2 tw-text-xs tw-font-medium tw-text-white"
       >
-        Save
+        Zapisz
       </button>
     </div>
   </div>
