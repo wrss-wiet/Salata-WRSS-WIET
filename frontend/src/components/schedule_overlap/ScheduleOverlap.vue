@@ -1214,18 +1214,32 @@ export default {
 
       /** Constants */
       months: [
-        "jan",
-        "feb",
+        "sty",
+        "lut",
         "mar",
-        "apr",
-        "may",
-        "jun",
-        "jul",
-        "aug",
-        "sep",
-        "oct",
-        "nov",
-        "dec",
+        "kwi",
+        "maj",
+        "cze",
+        "lip",
+        "sie",
+        "wrz",
+        "paź",
+        "lis",
+        "gru",
+      ],
+      monthsFull: [
+        "styczeń",
+        "luty",
+        "marzec",
+        "kwiecień",
+        "maj",
+        "czerwiec",
+        "lipiec",
+        "sierpień",
+        "wrzesień",
+        "październik",
+        "listopad",
+        "grudzień",
       ],
     }
   },
@@ -1239,11 +1253,11 @@ export default {
     /** Returns the days of the week in the correct order */
     daysOfWeek() {
       if (!this.event.daysOnly) {
-        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
+        return ["nd", "pn", "wt", "śr", "cz", "pt", "sb"]
       }
       return !this.startCalendarOnMonday
-        ? ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
-        : ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+        ? ["nd", "pn", "wt", "śr", "cz", "pt", "sb"]
+        : ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
     },
     /** Only allow scheduling when a curScheduledEvent exists */
     allowScheduleEvent() {
@@ -1440,9 +1454,9 @@ export default {
           offsetDate.setDate(offsetDate.getDate() + this.dayOffset)
         }
         if (this.isSpecificDates) {
-          dateString = `${
+          dateString = `${offsetDate.getUTCDate()} ${
             this.months[offsetDate.getUTCMonth()]
-          } ${offsetDate.getUTCDate()}`
+          }`
           dayString = this.daysOfWeek[offsetDate.getUTCDay()]
         } else if (this.isGroup || this.isWeekly) {
           const tmpDate = dateToDowDate(
@@ -1452,9 +1466,9 @@ export default {
             true
           )
 
-          dateString = `${
+          dateString = `${tmpDate.getUTCDate()} ${
             this.months[tmpDate.getUTCMonth()]
-          } ${tmpDate.getUTCDate()}`
+          }`
           dayString = this.daysOfWeek[tmpDate.getUTCDay()]
         }
         return { dateString, dayString }
@@ -1630,7 +1644,7 @@ export default {
       const year = date.getUTCFullYear()
       const lastDayOfCurMonth = new Date(Date.UTC(year, monthIndex + 1, 0))
 
-      const monthText = this.months[lastDayOfCurMonth.getUTCMonth()]
+      const monthText = this.monthsFull[lastDayOfCurMonth.getUTCMonth()]
       const yearText = lastDayOfCurMonth.getUTCFullYear()
       return `${monthText} ${yearText}`
     },

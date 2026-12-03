@@ -15,31 +15,32 @@ dayjs.extend(timezonePlugin)
   Date utils 
 */
 
-/** Returns a string representation of the given date, i.e. May 14th is "5/14" */
+/** Returns a string representation of the given date, i.e. May 14th is "14.05" */
 export const getDateString = (date, utc = false) => {
   date = new Date(date)
+  const pad = (n) => String(n).padStart(2, "0")
   if (utc) {
-    return `${date.getUTCMonth() + 1}/${date.getUTCDate()}`
+    return `${date.getUTCDate()}.${pad(date.getUTCMonth() + 1)}`
   }
-  return `${date.getMonth() + 1}/${date.getDate()}`
+  return `${date.getDate()}.${pad(date.getMonth() + 1)}`
 }
 
-/** Returns a string in the format "Mon, 9/23, 10 AM - 12 PM PDT" given a start date and end date */
+/** Returns a string in the format "pon., 23 wrz, 10:00 - 12:00 CET" given a start date and end date */
 export const getStartEndDateString = (startDate, endDate) => {
-  const startDay = startDate.toLocaleString("en-US", { weekday: "short" })
-  const startMonth = startDate.toLocaleString("en-US", { month: "short" })
-  const startDayOfMonth = startDate.toLocaleString("en-US", { day: "numeric" })
-  const startTime = startDate.toLocaleString("en-US", {
+  const startDay = startDate.toLocaleString("pl-PL", { weekday: "short" })
+  const startMonth = startDate.toLocaleString("pl-PL", { month: "short" })
+  const startDayOfMonth = startDate.toLocaleString("pl-PL", { day: "numeric" })
+  const startTime = startDate.toLocaleString("pl-PL", {
     hour: "numeric",
-    minute: "numeric",
+    minute: "2-digit",
   })
-  const endTime = endDate.toLocaleString("en-US", {
+  const endTime = endDate.toLocaleString("pl-PL", {
     hour: "numeric",
-    minute: "numeric",
+    minute: "2-digit",
     timeZoneName: "short",
   })
 
-  return `${startDay}, ${startMonth} ${startDayOfMonth}, ${startTime} - ${endTime}`
+  return `${startDay}, ${startDayOfMonth} ${startMonth}, ${startTime} - ${endTime}`
 }
 
 /** Returns an ISO formatted date string */
@@ -76,7 +77,7 @@ export const getDateRangeStringForEvent = (event) => {
   if (event.type === eventTypes.DOW || event.type === eventTypes.GROUP) {
     let s = ""
 
-    const dayAbbreviations = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    const dayAbbreviations = ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "Sb"]
     for (let date of event.dates) {
       date = getDateWithTimezone(date)
 

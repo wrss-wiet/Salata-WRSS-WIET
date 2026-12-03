@@ -1,12 +1,17 @@
-import posthog from "posthog-js"
-import { getCookieConsent } from "@/utils/cookie_utils"
+// PostHog (analityka Timeful) jest wyłączony w Sałacie.
+// Zamiast prawdziwego klienta podstawiamy atrapę: każde wywołanie
+// this.$posthog.capture(...), identify(...) itd. po prostu nic nie robi,
+// więc reszta kodu z upstreamu działa bez zmian.
+const noop = () => undefined
+const posthogStub = new Proxy(
+  {},
+  {
+    get: () => noop,
+  }
+)
 
 export default {
-  install(Vue, options) {
-    Vue.prototype.$posthog = posthog.init(process.env.VUE_APP_POSTHOG_API_KEY, {
-      api_host: "",
-      capture_pageview: false,
-      autocapture: false,
-    })
+  install(Vue) {
+    Vue.prototype.$posthog = posthogStub
   },
 }

@@ -425,7 +425,7 @@
 </style>
 
 <script>
-import { _delete, getLocale, isPhone, copyToClipboard } from "@/utils"
+import { _delete, isPhone, copyToClipboard } from "@/utils"
 import UserAvatarContent from "../UserAvatarContent.vue"
 import { mapState, mapActions } from "vuex"
 import EventOptions from "./EventOptions.vue"
@@ -663,7 +663,7 @@ export default {
       }
     },
     getDateString(date) {
-      const locale = getLocale()
+      const locale = "pl-PL"
 
       if (this.event.daysOnly) {
         return date.toISOString().substring(0, 10)
