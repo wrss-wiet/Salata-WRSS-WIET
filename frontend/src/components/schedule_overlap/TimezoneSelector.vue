@@ -5,10 +5,24 @@
     id="timezone-select-container"
   >
     <div :class="`tw-mr-2 tw-mt-px ${labelColor}`">{{ label }}</div>
-    <!-- Strefa czasowa jest zablokowana na Europe/Warsaw -->
-    <div id="timezone-select" class="tw-text-sm">
-      {{ value.gmtString }} {{ value.label }}
-    </div>
+    <!-- Strefa czasowa jest zablokowana na Europe/Warsaw: pole widoczne, ale nieaktywne -->
+    <v-select
+      id="timezone-select"
+      :value="value"
+      :items="value && value.value ? [value] : []"
+      class="tw-z-20 -tw-mt-px tw-w-52 tw-text-sm"
+      dense
+      hide-details
+      disabled
+      item-text="label"
+      return-object
+    >
+      <template v-slot:selection="{ item }">
+        <div class="v-select__selection v-select__selection--comma">
+          {{ item.gmtString }} {{ item.label }}
+        </div>
+      </template>
+    </v-select>
   </div>
 </template>
 
