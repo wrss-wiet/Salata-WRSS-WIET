@@ -75,9 +75,6 @@ func main() {
 	// Init router
 	router := gin.New()
 
-	//  Trust cloudflare
-	router.SetTrustedProxies([]string{"*"})
-
 	// Only read the client IP from X-Forwarded-For when the request comes from our reverse proxy,
 	// otherwise clients could spoof it (the IP is used for rate limiting)
 	if err := router.SetTrustedProxies(getTrustedProxies()); err != nil {

@@ -1,42 +1,47 @@
-const adminUser = process.env.MONGO_ADMIN_USER;
-const adminPassword = process.env.MONGO_ADMIN_PASS;
+// Uruchamiany przez obraz mongo TYLKO przy pierwszym starcie (pusty wolumen).
+// Entrypoint jest już wtedy zalogowany jako MONGO_INITDB_ROOT_USERNAME,
+// więc db.auth() nie jest potrzebne.
 
-db.auth(adminUser, adminPassword);
+const appUser = process.env.MONGO_APP_USER
+const appPassword = process.env.MONGO_APP_PASSWORD
 
-const db = db.getSiblingDB('salata-wiet');
+if (!appUser || !appPassword) {
+  throw new Error(
+    "Brak MONGO_APP_USER lub MONGO_APP_PASSWORD w server/.env - nie można utworzyć użytkownika aplikacji"
+  )
+}
 
-db.createCollection('events', {
+const salataDb = db.getSiblingDB("salata-wiet")
+
+salataDb.createCollection("events", {
   capped: true,
   size: 2147483648,
-  max: 1000000
-});
+  max: 1000000,
+})
 
-db.createCollection('users');
+salataDb.createCollection("users")
 
-db.createCollection('dailyuserlogs', {
+salataDb.createCollection("dailyuserlogs", {
   capped: true,
   size: 536870912,
-  max: 100000
-});
+  max: 100000,
+})
 
-db.createCollection('eventResponses', {
+salataDb.createCollection("eventResponses", {
   capped: true,
   size: 2147483648,
-  max: 500000
-});
+  max: 500000,
+})
 
-db.createCollection('friendrequests');
-db.createCollection('attendees');
-db.createCollection('folders');
-db.createCollection('folderEvents');
+salataDb.createCollection("friendrequests")
+salataDb.createCollection("attendees")
+salataDb.createCollection("folders")
+salataDb.createCollection("folderEvents")
 
-const appUser = process.env.MONGO_APP_USER;
-const appPassword = process.env.MONGO_APP_PASS;
-
-db.createUser({
+salataDb.createUser({
   user: appUser,
   pwd: appPassword,
-  roles: [{ role: 'readWrite', db: 'salata-wiet' }]
-});
+  roles: [{ role: "readWrite", db: "salata-wiet" }],
+})
 
-console.log('Database "salata-wiet" initialized with capped collections.');
+print('Database "salata-wiet" initialized with capped collections.')
