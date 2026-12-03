@@ -28,35 +28,6 @@
                 <v-spacer />
               </div>
             </v-btn>
-
-
-            <div class="tw-my-2 tw-flex tw-items-center tw-gap-3">
-              <v-divider />
-              <span class="tw-text-gray-500 tw-text-xs">lub</span>
-              <v-divider />
-            </div>
-            <div>
-              <div class="tw-mb-1 tw-text-sm tw-font-medium">Adres e-mail</div>
-              <v-text-field
-                v-model="email"
-                class="tw-mb-2"
-                placeholder="Wpisz adres email..."
-                type="email"
-                solo
-                hide-details="auto"
-                :error-messages="emailError"
-                @keydown.enter="submitEmail"
-              />
-              <v-btn
-                block
-                color="primary"
-                :loading="sending"
-                :disabled="sending"
-                @click="submitEmail"
-              >
-                Zaloguj się za pomocą maila
-              </v-btn>
-            </div>
           </div>
         </v-card-text>
       </template>

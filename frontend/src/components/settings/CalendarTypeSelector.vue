@@ -33,19 +33,6 @@
                 <v-spacer />
               </div>
             </v-btn>
-            <v-btn block @click="$emit('addOutlookCalendar')">
-              <div class="tw-flex tw-w-full tw-items-center tw-gap-2">
-                <v-img
-                  class="tw-flex-initial"
-                  width="20"
-                  height="20"
-                  src="@/assets/outlook_logo.svg"
-                />
-                <v-spacer />
-                Kalendarz Outlook
-                <v-spacer />
-              </div>
-            </v-btn>
             <v-btn block @click="state = states.ICS_CREDENTIALS">
               <div class="tw-flex tw-w-full tw-items-center tw-gap-2">
                 <v-icon

@@ -49,54 +49,6 @@
                   <v-spacer />
                 </div>
               </v-btn>
-              <v-btn
-                block
-                @click="signIn(calendarTypes.OUTLOOK)"
-                class="tw-bg-white"
-              >
-                <div class="tw-flex tw-w-full tw-items-center tw-gap-2">
-                  <v-img
-                    class="tw-flex-initial"
-                    width="20"
-                    height="20"
-                    src="@/assets/outlook_logo.svg"
-                  />
-                  <v-spacer />
-                  {{ isSignUp ? "Zarejestruj się przez" : "Kontynuuj przez" }} Outlook
-                  <v-spacer />
-                </div>
-              </v-btn>
-
-              <div class="tw-my-2 tw-flex tw-items-center tw-gap-3">
-                <v-divider />
-                <span class="tw-text-xs tw-text-gray">lub</span>
-                <v-divider />
-              </div>
-
-              <div>
-                <div class="tw-mb-1 tw-text-sm tw-font-medium">
-                  Adres e-mail
-                </div>
-                <v-text-field
-                  v-model="email"
-                  class="tw-mb-2"
-                  placeholder="Wpisz swój e-mail..."
-                  type="email"
-                  solo
-                  hide-details="auto"
-                  :error-messages="emailError"
-                  @keydown.enter="submitEmail"
-                />
-                <v-btn
-                  block
-                  color="primary"
-                  :loading="sending"
-                  :disabled="sending"
-                  @click="submitEmail"
-                >
-                  {{ isSignUp ? "Zarejestruj się przez" : "Kontynuuj przez" }} e-mail
-                </v-btn>
-              </div>
             </div>
             <div class="tw-text-center tw-text-xs">
               Kontynuując, akceptujesz naszą
