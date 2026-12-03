@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"html/template"
 	"io"
 	"io/fs"
 	"log"
@@ -163,12 +164,13 @@ func main() {
 	}
 
 	indexPath := filepath.Join(frontendDist, "index.html")
-	if _, err := os.Stat(indexPath); err == nil {
-		router.LoadHTMLFiles(indexPath)
-	} else {
+	if _, err := os.Stat(indexPath); err != nil {
 		logger.StdErr.Printf("Warning: index.html not found at %s", indexPath)
 	}
-	router.NoRoute(noRouteHandler())
+	// index.html jest wczytywany przy każdym żądaniu (a nie raz przy starcie),
+	// żeby po przebudowie frontendu backend od razu podawał nowy plik
+	// z aktualnymi nazwami plików JS/CSS, bez restartu.
+	router.NoRoute(noRouteHandler(indexPath))
 
 	// Init swagger documentation
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
@@ -216,10 +218,18 @@ func getTrustedProxies() []string {
 	return []string{"127.0.0.1", "::1", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"}
 }
 
-func noRouteHandler() gin.HandlerFunc {
+func noRouteHandler(indexPath string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		params := gin.H{}
 		path := c.Request.URL.Path
+
+		// Discord, Messenger itp. wymagają pełnego adresu obrazka (z domeną), a nie /img/...
+		scheme := "http"
+		if c.Request.TLS != nil || c.GetHeader("X-Forwarded-Proto") == "https" {
+			scheme = "https"
+		}
+		baseURL := fmt.Sprintf("%s://%s", scheme, c.Request.Host)
+		params["ogImage"] = baseURL + "/img/ogImage.png"
 
 		// Determine meta tags based off URL
 		if match := regexp.MustCompile(`\/e\/(\w+)`).FindStringSubmatchIndex(path); match != nil {
@@ -238,12 +248,23 @@ func noRouteHandler() gin.HandlerFunc {
 				params["ogDescription"] = description
 
 				if len(utils.Coalesce(event.When2meetHref)) > 0 {
-					params["ogImage"] = "/img/when2meetOgImage2.png"
+					params["ogImage"] = baseURL + "/img/when2meetOgImage2.png"
 				}
 			}
 		}
 
-		c.HTML(http.StatusOK, "index.html", params)
+		tmpl, err := template.ParseFiles(indexPath)
+		if err != nil {
+			logger.StdErr.Printf("Failed to load %s: %s", indexPath, err)
+			c.String(http.StatusServiceUnavailable, "Frontend niedostępny")
+			return
+		}
+		c.Header("Content-Type", "text/html; charset=utf-8")
+		c.Header("Cache-Control", "no-cache")
+		c.Status(http.StatusOK)
+		if err := tmpl.Execute(c.Writer, params); err != nil {
+			logger.StdErr.Printf("Failed to render %s: %s", indexPath, err)
+		}
 	}
 }
 
