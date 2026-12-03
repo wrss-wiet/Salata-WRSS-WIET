@@ -378,6 +378,7 @@
 import {
   get,
   post,
+  copyToClipboard,
   signInGoogle,
   signInOutlook,
   isPhone,
@@ -624,12 +625,16 @@ export default {
       this.curGuestId = ""
       this.addingAvailabilityAsGuest = false
     },
-    copyLink() {
+    async copyLink() {
       /* Copies event link to clipboard */
-      navigator.clipboard.writeText(
+      const copied = await copyToClipboard(
         `${window.location.origin}/e/${this.event.shortId ?? this.event._id}`
       )
-      this.showInfo("Link skopiowany do schowka!")
+      if (copied) {
+        this.showInfo("Link skopiowany do schowka!")
+      } else {
+        this.showError("Nie udało się skopiować linku. Skopiuj go z paska adresu.")
+      }
     },
     async deleteAvailability() {
       if (!this.scheduleOverlapComponent) return

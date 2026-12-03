@@ -232,6 +232,11 @@ func noRouteHandler() gin.HandlerFunc {
 				params["title"] = title
 				params["ogTitle"] = title
 
+				// Opis w podglądzie linku (Discord, Messenger itp.)
+				description := "Zaznacz, kiedy masz czas, a Sałata znajdzie termin pasujący całej grupie."
+				params["description"] = description
+				params["ogDescription"] = description
+
 				if len(utils.Coalesce(event.When2meetHref)) > 0 {
 					params["ogImage"] = "/img/when2meetOgImage2.png"
 				}

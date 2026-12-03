@@ -8,9 +8,10 @@
       {{ label }}
     </div>
     <!-- Strefa czasowa jest zablokowana na Europe/Warsaw: szare pole tylko do odczytu -->
+    <!-- Uwaga: nie używać id="timezone-select" - ScheduleOverlap.vue ma globalny styl #timezone-select { width: 5px } -->
     <div
-      id="timezone-select"
-      class="tw-shrink-0 tw-cursor-not-allowed tw-select-none tw-whitespace-nowrap tw-rounded tw-border tw-border-solid tw-border-light-gray-stroke tw-bg-light-gray tw-px-3 tw-py-1 tw-text-sm tw-text-dark-gray"
+      id="timezone-display"
+      class="tw-shrink-0 tw-cursor-not-allowed tw-select-none tw-whitespace-nowrap tw-rounded-md tw-border tw-border-solid tw-border-light-gray-stroke tw-bg-light-gray tw-px-3 tw-py-1.5 tw-text-sm tw-text-dark-gray"
       title="Strefa czasowa jest ustawiona na stałe"
     >
       {{ value.gmtString }} {{ value.label }}

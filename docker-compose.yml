@@ -10,6 +10,13 @@ services:
     restart: always
     ports:
       - "8080:8080"
+    volumes:
+      - frontend_template:/shared
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
     build:
@@ -22,9 +29,15 @@ services:
     depends_on:
       mongodb:
         condition: service_healthy
+      frontend:
+        condition: service_healthy
+        restart: true
     env_file:
       - ./server/.env
+    volumes:
+      - frontend_template:/frontend/dist:ro
     environment:
+      - FRONTEND_DIST=/frontend/dist
       - CORS_ORIGINS=https://salata.wiet.pl
 
   mongodb:
@@ -44,3 +57,4 @@ services:
 
 volumes:
   mongodb_data:
+  frontend_template:

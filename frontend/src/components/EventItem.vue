@@ -207,7 +207,13 @@
 </template>
 
 <script>
-import { getDateRangeStringForEvent, _delete, isPhone, post } from "@/utils"
+import {
+  getDateRangeStringForEvent,
+  _delete,
+  isPhone,
+  post,
+  copyToClipboard,
+} from "@/utils"
 import { mapActions, mapState } from "vuex"
 import { eventTypes } from "@/constants"
 
@@ -294,12 +300,16 @@ export default {
       })
       this.showMenu = false
     },
-    copyLink() {
+    async copyLink() {
       /* Copies event link to clipboard */
-      navigator.clipboard.writeText(
+      const copied = await copyToClipboard(
         `${window.location.origin}/e/${this.event.shortId ?? this.event._id}`
       )
-      this.showInfo("Link skopiowany do schowka!")
+      if (copied) {
+        this.showInfo("Link skopiowany do schowka!")
+      } else {
+        this.showError("Nie udało się skopiować linku.")
+      }
       this.showMenu = false
     },
     isPhone() {

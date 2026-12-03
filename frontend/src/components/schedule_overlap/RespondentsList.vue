@@ -425,7 +425,7 @@
 </style>
 
 <script>
-import { _delete, getLocale, isPhone } from "@/utils"
+import { _delete, getLocale, isPhone, copyToClipboard } from "@/utils"
 import UserAvatarContent from "../UserAvatarContent.vue"
 import { mapState, mapActions } from "vuex"
 import EventOptions from "./EventOptions.vue"
@@ -785,11 +785,9 @@ export default {
     },
     /** Copies the given email to the clipboard */
     async copyEmailToClipboard(email) {
-      try {
-        await navigator.clipboard.writeText(email)
+      if (await copyToClipboard(email)) {
         this.showInfo("E-mail skopiowany do schowka!")
-      } catch (err) {
-        console.error("Failed to copy email: ", err)
+      } else {
         this.showError("Nie udało się skopiować adresu e-mail.")
       }
     },
