@@ -4,25 +4,17 @@
     class="tw-flex tw-items-center tw-justify-center"
     id="timezone-select-container"
   >
-    <div :class="`tw-mr-2 tw-mt-px ${labelColor}`">{{ label }}</div>
-    <!-- Strefa czasowa jest zablokowana na Europe/Warsaw: pole widoczne, ale nieaktywne -->
-    <v-select
+    <div :class="`tw-mr-2 tw-mt-px tw-whitespace-nowrap ${labelColor}`">
+      {{ label }}
+    </div>
+    <!-- Strefa czasowa jest zablokowana na Europe/Warsaw: szare pole tylko do odczytu -->
+    <div
       id="timezone-select"
-      :value="value"
-      :items="value && value.value ? [value] : []"
-      class="tw-z-20 -tw-mt-px tw-w-52 tw-text-sm"
-      dense
-      hide-details
-      disabled
-      item-text="label"
-      return-object
+      class="tw-shrink-0 tw-cursor-not-allowed tw-select-none tw-whitespace-nowrap tw-rounded tw-border tw-border-solid tw-border-light-gray-stroke tw-bg-light-gray tw-px-3 tw-py-1 tw-text-sm tw-text-dark-gray"
+      title="Strefa czasowa jest ustawiona na stałe"
     >
-      <template v-slot:selection="{ item }">
-        <div class="v-select__selection v-select__selection--comma">
-          {{ item.gmtString }} {{ item.label }}
-        </div>
-      </template>
-    </v-select>
+      {{ value.gmtString }} {{ value.label }}
+    </div>
   </div>
 </template>
 

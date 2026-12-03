@@ -20,6 +20,8 @@
             <v-btn v-else text :to="{ name: 'sign-in' }">Zaloguj się</v-btn>
           </LandingPageHeader>
         </div>
+
+        <FormerlyKnownAs />
       </div>
 
       <div class="tw-flex tw-flex-col tw-items-center">
@@ -29,14 +31,14 @@
           <div
             class="tw-mb-4 tw-flex tw-select-none tw-items-center tw-rounded-full tw-border tw-border-light-gray-stroke tw-bg-white/70 tw-px-2.5 tw-py-1.5 tw-text-sm tw-text-dark-gray"
           >
-            Sałata jest oparta na otwartym projekcie timeful.app
+            This project is open source!
             <github-button
               v-once
               class="-tw-mb-1 tw-ml-2"
               href="https://github.com/schej-it/timeful.app"
               data-show-count="true"
-              aria-label="Daj gwiazdkę timeful.app na GitHubie"
-              >Gwiazdka</github-button
+              aria-label="Star timeful.app on GitHub"
+              >Star</github-button
             >
           </div>
           <div
@@ -209,6 +211,7 @@ import Footer from "@/components/Footer.vue"
 import PronunciationMenu from "@/components/PronunciationMenu.vue"
 import { mapState, mapMutations } from "vuex"
 import AuthUserMenu from "@/components/AuthUserMenu.vue"
+import FormerlyKnownAs from "@/components/FormerlyKnownAs.vue"
 
 export default {
   name: "Landing",
@@ -218,6 +221,7 @@ export default {
   },
 
   components: {
+    FormerlyKnownAs,
     LandingPageCalendar,
     Header,
     NumberBullet,

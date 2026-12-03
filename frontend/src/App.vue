@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <DiscordBanner />
+    <CookieConsent />
     <AutoSnackbar color="error" :text="error" />
     <AutoSnackbar color="tw-bg-blue" :text="info" />
     <SignInNotSupportedDialog v-model="webviewDialog" />
@@ -218,14 +218,14 @@ import Logo from "@/components/Logo.vue"
 import isWebview from "is-ua-webview"
 import NewDialog from "./components/NewDialog.vue"
 import SignInDialog from "@/components/SignInDialog.vue"
-import DiscordBanner from "@/components/DiscordBanner.vue"
+import CookieConsent from "@/components/CookieConsent.vue"
 
 export default {
   name: "App",
 
   metaInfo: {
     htmlAttrs: {
-      lang: "en-US",
+      lang: "pl",
     },
   },
 
@@ -236,7 +236,7 @@ export default {
     NewDialog,
     Logo,
     SignInDialog,
-    DiscordBanner,
+    CookieConsent,
   },
 
   data: () => ({
