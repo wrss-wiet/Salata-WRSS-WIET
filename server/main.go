@@ -244,6 +244,9 @@ func noRouteHandler(indexPath string) gin.HandlerFunc {
 
 				// Opis w podglądzie linku (Discord, Messenger itp.)
 				description := "Zaznacz, kiedy masz czas, a Sałata znajdzie termin pasujący całej grupie."
+				if eventDescription := strings.Join(strings.Fields(utils.Coalesce(event.Description)), " "); eventDescription != "" {
+					description = truncateText(eventDescription, 200)
+				}
 				params["description"] = description
 				params["ogDescription"] = description
 
@@ -274,4 +277,14 @@ func splitPath(path string) []string {
 		return []string{last}
 	}
 	return append(splitPath(filepath.Clean(dir)), last)
+}
+
+
+// truncateText truncates a string to a maximum length, adding an ellipsis if it was truncated
+func truncateText(s string, max int) string {
+	runes := []rune(s)
+	if len(runes) <= max {
+		return s
+	}
+	return strings.TrimSpace(string(runes[:max])) + "…"
 }
