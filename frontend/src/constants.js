@@ -175,3 +175,10 @@ export const allTimezones = Object.freeze({
 export const guestUserId = "000000000000000000000000"
 
 export const urlRegex = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/
+
+/**
+ * Powiadomienia i przypomnienia e-mail (Listmonk + Google Cloud Tasks).
+ * Sałata nie ma skonfigurowanej wysyłki maili, więc te opcje są ukryte w formularzach.
+ * Ustaw na true dopiero po skonfigurowaniu Listmonka (LISTMONK_* i LISTMONK_ENABLED=true w server/.env).
+ */
+export const emailNotificationsEnabled = false

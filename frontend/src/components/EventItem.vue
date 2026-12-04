@@ -99,7 +99,7 @@
                   />
                   <v-checkbox
                     v-model="duplicateDialogOptions.copyAvailability"
-                    label="Kopiuj dyspozycję"
+                    label="Kopiuj odpowiedzi"
                     :disabled="duplicateDialogOptions.loading"
                     hide-details
                     class="tw-mt-2"

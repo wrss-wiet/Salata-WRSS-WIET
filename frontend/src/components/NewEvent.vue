@@ -199,7 +199,7 @@ w ciągu określonych dni.
         </div>
 
         <v-checkbox
-          v-if="!guestEvent && authUser"
+          v-if="emailNotificationsEnabled && !guestEvent && authUser"
           v-model="notificationsEnabled"
           hide-details
           class="tw-mt-2"
@@ -211,7 +211,7 @@ w ciągu określonych dni.
           </template>
         </v-checkbox>
         <v-checkbox
-          v-else-if="!guestEvent"
+          v-else-if="emailNotificationsEnabled && !guestEvent"
           disabled
           messages="test"
           off-icon="mdi-checkbox-blank-off-outline"
@@ -236,7 +236,7 @@ w ciągu określonych dni.
 
         <div class="tw-flex tw-flex-col tw-gap-2">
           <ExpandableSection
-            v-if="authUser && !guestEvent"
+            v-if="emailNotificationsEnabled && authUser && !guestEvent"
             label="Przypomnienia e-mail"
             v-model="showEmailReminders"
             :auto-scroll="dialog"
@@ -376,7 +376,7 @@ w ciągu określonych dni.
                 </template>
               </v-checkbox>
               <v-checkbox
-                v-if="authUser && !guestEvent"
+                v-if="emailNotificationsEnabled && authUser && !guestEvent"
                 v-model="sendEmailAfterXResponsesEnabled"
                 hide-details
               >
@@ -454,7 +454,12 @@ w ciągu określonych dni.
 </style>
 
 <script>
-import { eventTypes, dayIndexToDayString, authTypes } from "@/constants"
+import {
+  eventTypes,
+  dayIndexToDayString,
+  authTypes,
+  emailNotificationsEnabled,
+} from "@/constants"
 import {
   post,
   put,
@@ -520,7 +525,8 @@ export default {
     selectedDays: [],
     selectedDaysOfWeek: [],
     startOnMonday: prefersStartOnMonday(),
-    notificationsEnabled: true,
+    emailNotificationsEnabled,
+    notificationsEnabled: emailNotificationsEnabled,
 
     daysOnly: false,
     daysOnlyOptions: Object.freeze([
@@ -640,7 +646,7 @@ export default {
       this.specificTimesEnabled = false
       this.selectedDays = []
       this.selectedDaysOfWeek = []
-      this.notificationsEnabled = true
+      this.notificationsEnabled = emailNotificationsEnabled
       this.daysOnly = false
       this.selectedDateOption = this.dateOptions.SPECIFIC
       this.emails = []

@@ -160,7 +160,12 @@
           </v-expand-transition>
         </div>
 
-        <v-checkbox v-model="notificationsEnabled" hide-details class="tw-mt-2">
+        <v-checkbox
+          v-if="emailNotificationsEnabled"
+          v-model="notificationsEnabled"
+          hide-details
+          class="tw-mt-2"
+        >
           <template v-slot:label>
             <span class="tw-text-sm tw-text-very-dark-gray"
               >Wyślij mi e-mail za każdym razem, gdy ktoś się zapisze</span
@@ -179,7 +184,7 @@
         <div class="tw-flex tw-flex-col tw-gap-2">
           <!-- <ExpandableSection
             v-if="authUser"
-            label="Email reminders"
+            label="Przypomnienia e-mail"
             v-model="showEmailReminders"
             :auto-scroll="dialog"
           >
@@ -340,7 +345,12 @@
 </style>
 
 <script>
-import { eventTypes, dayIndexToDayString, authTypes } from "@/constants"
+import {
+  eventTypes,
+  dayIndexToDayString,
+  authTypes,
+  emailNotificationsEnabled,
+} from "@/constants"
 import {
   post,
   put,
@@ -401,6 +411,7 @@ export default {
     selectedDays: [],
     selectedDaysOfWeek: [],
     startOnMonday: false,
+    emailNotificationsEnabled,
     notificationsEnabled: false,
 
     daysOnly: false,
