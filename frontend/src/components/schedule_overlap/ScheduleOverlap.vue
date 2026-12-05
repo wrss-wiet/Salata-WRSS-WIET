@@ -42,21 +42,33 @@
                   </div>
                 </div>
                 <!-- Days grid -->
-                <div
-                  id="drag-section"
-                  class="tw-grid tw-grid-cols-7"
-                  @mouseleave="resetCurTimeslot"
-                >
+                <div class="tw-relative">
                   <div
-                    v-for="(day, i) in monthDays"
-                    :key="day.time"
-                    class="timeslot tw-aspect-square tw-p-2 tw-text-sm sm:tw-text-base"
-                    :class="dayTimeslotClassStyle[i].class"
-                    :style="dayTimeslotClassStyle[i].style"
-                    v-on="dayTimeslotVon[i]"
+                    id="drag-section"
+                    class="tw-grid tw-grid-cols-7"
+                    @mouseleave="resetCurTimeslot"
                   >
-                    {{ day.date }}
+                    <div
+                      v-for="(day, i) in monthDays"
+                      :key="day.time"
+                      class="timeslot tw-aspect-square tw-flex tw-items-center tw-justify-center tw-text-sm sm:tw-text-base"
+                      :class="dayTimeslotClassStyle[i].class"
+                      :style="dayTimeslotClassStyle[i].style"
+                      v-on="dayTimeslotVon[i]"
+                    >
+                      {{ day.date }}
+                    </div>
                   </div>
+                  <ZigZag
+                    v-if="hasPrevPage"
+                    left
+                    class="tw-absolute tw-left-0 tw-top-0 tw-h-full tw-w-3"
+                  />
+                  <ZigZag
+                    v-if="hasNextPage"
+                    right
+                    class="tw-absolute tw-right-0 tw-top-0 tw-h-full tw-w-3"
+                  />
                 </div>
 
                 <v-expand-transition>
@@ -83,6 +95,7 @@
                   :state="state"
                   :states="states"
                   :cur-timezone.sync="curTimezone"
+                  :timezone-reference-date="timezoneReferenceDate"
                   :show-best-times.sync="showBestTimes"
                   :hide-if-needed.sync="hideIfNeeded"
                   :is-weekly="isWeekly"
@@ -472,8 +485,8 @@
                     "
                   >
                     <div class="tw-mt-2 tw-text-sm tw-text-dark-gray">
-                      Note: There's no time when all
-                      {{ respondents.length }} respondents are available.
+                      Uwaga: nie ma terminu, w którym wszyscy
+                      ({{ respondents.length }}) uczestnicy są dostępni.
                     </div>
                   </div>
                 </v-expand-transition>
@@ -484,6 +497,7 @@
                   :state="state"
                   :states="states"
                   :cur-timezone.sync="curTimezone"
+                  :timezone-reference-date="timezoneReferenceDate"
                   :show-best-times.sync="showBestTimes"
                   :hide-if-needed.sync="hideIfNeeded"
                   :is-weekly="isWeekly"
@@ -528,19 +542,19 @@
           >
             <!-- Show section on the right depending on some if conditions -->
             <template v-if="isSignUp">
-              <div class="tw-mb-2 tw-text-lg tw-text-black">Slots</div>
+              <div class="tw-mb-2 tw-text-lg tw-text-black">Sloty</div>
               <div v-if="!isOwner" class="tw-mb-3 tw-flex tw-flex-col">
                 <div
                   class="tw-flex tw-flex-col tw-gap-1 tw-rounded-md tw-bg-light-gray tw-p-3 tw-text-xs tw-italic tw-text-dark-gray"
                 >
                   <div v-if="!authUser || alreadyRespondedToSignUpForm">
                     <a class="tw-underline" :href="`mailto:${event.ownerId}`"
-                      >Contact sign up creator</a
-                    >
-                    to edit your slot
+                      >Skontaktuj się z twórcą zapisów</a
+                    >,
+                    aby zmienić swój slot
                   </div>
                   <div v-if="event.blindAvailabilityEnabled">
-                    Responses are only visible to creator
+                    Odpowiedzi są widoczne tylko dla twórcy
                   </div>
                 </div>
               </div>
@@ -585,7 +599,7 @@
                       ? "Edytowanie"
                       : "Dodawanie"
                   }}
-                  dyspo jako
+                  dostępności jako
                   <div
                     v-if="curGuestId && canEditGuestName"
                     class="tw-group tw-mt-0.5 tw-flex tw-w-fit tw-cursor-pointer tw-items-center tw-gap-1"
@@ -602,7 +616,7 @@
                         ? `${authUser.firstName} ${authUser.lastName}`
                         : curGuestId?.length > 0
                         ? curGuestId
-                        : "a guest"
+                        : "gość"
                     }}
                   </span>
                   <v-dialog
@@ -611,11 +625,11 @@
                     content-class="tw-m-0"
                   >
                     <v-card>
-                      <v-card-title>Edit guest name</v-card-title>
+                      <v-card-title>Edytuj imię gościa</v-card-title>
                       <v-card-text>
                         <v-text-field
                           v-model="newGuestName"
-                          label="Guest name"
+                          label="Imię gościa"
                           autofocus
                           @keydown.enter="saveGuestName"
                           hide-details
@@ -624,10 +638,10 @@
                       <v-card-actions>
                         <v-spacer />
                         <v-btn text @click="editGuestNameDialog = false"
-                          >Cancel</v-btn
+                          >Anuluj</v-btn
                         >
                         <v-btn text color="primary" @click="saveGuestName"
-                          >Save</v-btn
+                          >Zapisz</v-btn
                         >
                       </v-card-actions>
                     </v-card>
@@ -670,13 +684,13 @@
                   >
                     <template v-slot:label>
                       <div class="tw-text-sm tw-text-black">
-                        Overlay availabilities
+                        Nakładaj dostępności
                       </div>
                     </template>
                   </v-switch>
 
                   <div class="tw-mt-2 tw-text-xs tw-text-dark-gray">
-                    View everyone's availability while inputting your own
+                    Widok dostępności wszystkich podczas wpisywania swojej
                   </div>
                 </div>
 
@@ -686,7 +700,7 @@
                   ref="optionsSection"
                 >
                   <ExpandableSection
-                    label="Options"
+                    label="Opcje"
                     :value="showEditOptions"
                     @input="toggleShowEditOptions"
                   >
@@ -703,13 +717,13 @@
                             v-on="on"
                             v-bind="attrs"
                           >
-                            Calendar options...
+                            Opcje kalendarza...
                           </v-btn>
                         </template>
 
                         <v-card>
                           <v-card-title class="tw-flex">
-                            <div>Calendar options</div>
+                            <div>Opcje kalendarza</div>
                             <v-spacer />
                             <v-btn icon @click="calendarOptionsDialog = false">
                               <v-icon>mdi-close</v-icon>
@@ -719,8 +733,8 @@
                             class="tw-flex tw-flex-col tw-gap-6 tw-pb-8 tw-pt-2"
                           >
                             <AlertText v-if="isGroup" class="-tw-mb-4">
-                              Calendar options will only updated for the current
-                              group
+                              Opcje kalendarza zostaną zmienione tylko dla tej
+                              grupy
                             </AlertText>
 
                             <BufferTimeSwitch
@@ -758,24 +772,24 @@
                         v-on="on"
                         class="tw-cursor-pointer tw-text-sm tw-text-red"
                       >
-                        {{ !isGroup ? "Delete availability" : "Leave group" }}
+                        {{ !isGroup ? "Usuń dostępność" : "Opuść grupę" }}
                       </span>
                     </template>
 
                     <v-card>
-                      <v-card-title>Are you sure?</v-card-title>
+                      <v-card-title>Czy na pewno?</v-card-title>
                       <v-card-text class="tw-text-sm tw-text-dark-gray"
-                        >Are you sure you want to
+                        >Czy na pewno chcesz
                         {{
                           !isGroup
-                            ? "delete your availability from this event?"
-                            : "leave this group?"
+                            ? "usunąć swoją dostępność z tej sałaty?"
+                            : "opuścić tę grupę?"
                         }}</v-card-text
                       >
                       <v-card-actions>
                         <v-spacer />
                         <v-btn text @click="deleteAvailabilityDialog = false"
-                          >Cancel</v-btn
+                          >Anuluj</v-btn
                         >
                         <v-btn
                           text
@@ -784,7 +798,7 @@
                             $emit('deleteAvailability')
                             deleteAvailabilityDialog = false
                           "
-                          >{{ !isGroup ? "Delete" : "Leave" }}</v-btn
+                          >{{ !isGroup ? "Usuń" : "Opuść" }}</v-btn
                         >
                       </v-card-actions>
                     </v-card>
@@ -838,6 +852,7 @@
           :state="state"
           :states="states"
           :cur-timezone.sync="curTimezone"
+          :timezone-reference-date="timezoneReferenceDate"
           :show-best-times.sync="showBestTimes"
           :hide-if-needed.sync="hideIfNeeded"
           :start-calendar-on-monday.sync="startCalendarOnMonday"
@@ -1002,6 +1017,7 @@ import {
   _delete,
   get,
   getDateDayOffset,
+  getSpecificTimesDayStarts,
   isDateBetween,
   generateEnabledCalendarsPayload,
   isTouchEnabled,
@@ -1012,8 +1028,11 @@ import {
   getCalendarAccountKey,
   getISODateString,
   getDateWithTimezone,
+  getScheduleTimezoneOffset,
+  getTimezoneOffsetForDate,
+  getDowTimezoneShift,
+  getTimezoneReferenceDateForEvent,
   timeNumToTimeString,
-  isPremiumUser,
   prefersStartOnMonday,
 } from "@/utils"
 import {
@@ -1023,12 +1042,10 @@ import {
   guestUserId,
   timeTypes,
   timeslotDurations,
-  upgradeDialogTypes,
 } from "@/constants"
 import { mapMutations, mapActions, mapState } from "vuex"
 import UserAvatarContent from "@/components/UserAvatarContent.vue"
 import CalendarAccounts from "@/components/settings/CalendarAccounts.vue"
-import Advertisement from "@/components/event/Advertisement.vue"
 import SignUpBlock from "@/components/sign_up_form/SignUpBlock.vue"
 import SignUpCalendarBlock from "@/components/sign_up_form/SignUpCalendarBlock.vue"
 import SignUpBlocksList from "@/components/sign_up_form/SignUpBlocksList.vue"
@@ -1197,18 +1214,32 @@ export default {
 
       /** Constants */
       months: [
-        "jan",
-        "feb",
+        "sty",
+        "lut",
         "mar",
-        "apr",
-        "may",
-        "jun",
-        "jul",
-        "aug",
-        "sep",
-        "oct",
-        "nov",
-        "dec",
+        "kwi",
+        "maj",
+        "cze",
+        "lip",
+        "sie",
+        "wrz",
+        "paź",
+        "lis",
+        "gru",
+      ],
+      monthsFull: [
+        "styczeń",
+        "luty",
+        "marzec",
+        "kwiecień",
+        "maj",
+        "czerwiec",
+        "lipiec",
+        "sierpień",
+        "wrzesień",
+        "październik",
+        "listopad",
+        "grudzień",
       ],
     }
   },
@@ -1222,11 +1253,11 @@ export default {
     /** Returns the days of the week in the correct order */
     daysOfWeek() {
       if (!this.event.daysOnly) {
-        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
+        return ["nd", "pn", "wt", "śr", "cz", "pt", "sb"]
       }
       return !this.startCalendarOnMonday
-        ? ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
-        : ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+        ? ["nd", "pn", "wt", "śr", "cz", "pt", "sb"]
+        : ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
     },
     /** Only allow scheduling when a curScheduledEvent exists */
     allowScheduleEvent() {
@@ -1423,9 +1454,9 @@ export default {
           offsetDate.setDate(offsetDate.getDate() + this.dayOffset)
         }
         if (this.isSpecificDates) {
-          dateString = `${
+          dateString = `${offsetDate.getUTCDate()} ${
             this.months[offsetDate.getUTCMonth()]
-          } ${offsetDate.getUTCDate()}`
+          }`
           dayString = this.daysOfWeek[offsetDate.getUTCDay()]
         } else if (this.isGroup || this.isWeekly) {
           const tmpDate = dateToDowDate(
@@ -1435,9 +1466,9 @@ export default {
             true
           )
 
-          dateString = `${
+          dateString = `${tmpDate.getUTCDate()} ${
             this.months[tmpDate.getUTCMonth()]
-          } ${tmpDate.getUTCDate()}`
+          }`
           dayString = this.daysOfWeek[tmpDate.getUTCDay()]
         }
         return { dateString, dayString }
@@ -1448,35 +1479,17 @@ export default {
         (this.state === this.states.SET_SPECIFIC_TIMES ||
           this.event.times?.length === 0)
       ) {
-        let prevDate = null // Stores the prevDate to check if the current date is consecutive to the previous date
-        for (let i = 0; i < this.event.dates.length; ++i) {
-          const date = new Date(this.event.dates[i])
-          const localDate = new Date(
-            date.getTime() - this.timezoneOffset * 60 * 1000
-          )
-          localDate.setUTCHours(0, 0, 0, 0)
-          localDate.setTime(
-            localDate.getTime() + this.timezoneOffset * 60 * 1000
-          )
-
-          if (!datesSoFar.has(localDate.getTime())) {
-            datesSoFar.add(localDate.getTime())
-
-            let isConsecutive = true
-            if (prevDate) {
-              isConsecutive =
-                prevDate.getTime() === localDate.getTime() - 24 * 60 * 60 * 1000
-            }
-            const { dayString, dateString } = getDateString(localDate)
-            days.push({
-              dayText: dayString,
-              dateString,
-              dateObject: localDate,
-              isConsecutive,
-            })
-
-            prevDate = new Date(localDate)
-          }
+        for (const day of getSpecificTimesDayStarts(
+          this.event.dates,
+          this.curTimezone
+        )) {
+          const { dayString, dateString } = getDateString(day.dateObject)
+          days.push({
+            dayText: dayString,
+            dateString,
+            dateObject: day.dateObject,
+            isConsecutive: day.isConsecutive,
+          })
         }
         return days
       }
@@ -1631,7 +1644,7 @@ export default {
       const year = date.getUTCFullYear()
       const lastDayOfCurMonth = new Date(Date.UTC(year, monthIndex + 1, 0))
 
-      const monthText = this.months[lastDayOfCurMonth.getUTCMonth()]
+      const monthText = this.monthsFull[lastDayOfCurMonth.getUTCMonth()]
       const yearText = lastDayOfCurMonth.getUTCFullYear()
       return `${monthText} ${yearText}`
     },
@@ -1983,20 +1996,14 @@ export default {
       return Math.floor(this.HOUR_HEIGHT / 4)
     },
     timezoneOffset() {
-      if (!("offset" in this.curTimezone)) {
-        return new Date().getTimezoneOffset()
-      }
-
-      if (this.event.type === eventTypes.DOW) {
-        return this.curTimezone.offset * -1
-      }
-
-      // Can't just get the offset directly from curTimezone because it doesn't account for dates in the future
-      // when daylight savings might be in or out of effect, so instead, we get the timezone for the first date
-      // of the event
-      return (
-        dayjs(this.event.dates[0]).tz(this.curTimezone.value).utcOffset() * -1 // Multiply by -1 because offset is flipped
+      return getScheduleTimezoneOffset(
+        this.event,
+        this.curTimezone,
+        this.weekOffset
       )
+    },
+    timezoneReferenceDate() {
+      return getTimezoneReferenceDateForEvent(this.event, this.weekOffset)
     },
     userHasResponded() {
       return this.authUser && this.authUser._id in this.parsedResponses
@@ -2050,15 +2057,15 @@ export default {
       if (this.isPhone) {
         switch (this.state) {
           case this.isGroup && this.states.EDIT_AVAILABILITY:
-            return "Toggle which calendars are used. Tap and drag to edit your availability."
+            return "Wybierz, które kalendarze są używane. Dotknij i przeciągnij, aby zmienić swoją dostępność."
           case this.states.EDIT_AVAILABILITY:
-            const daysOrTimes = this.event.daysOnly ? "days" : "times"
+            const daysOrTimes = this.event.daysOnly ? "dni" : "godziny"
             if (this.availabilityType === availabilityTypes.IF_NEEDED) {
-              return `Tap and drag to add your "if needed" ${daysOrTimes} in yellow.`
+              return `Dotknij i przeciągnij, aby zaznaczyć ${daysOrTimes} „w razie potrzeby” (na żółto).`
             }
-            return `Tap and drag to add your "available" ${daysOrTimes} in green.`
+            return `Dotknij i przeciągnij, aby zaznaczyć ${daysOrTimes}, w których jesteś dostępny (na zielono).`
           case this.states.SCHEDULE_EVENT:
-            return "Tap and drag on the calendar to schedule a Google Calendar event during those times."
+            return "Dotknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie w Kalendarzu Google w tych godzinach."
           default:
             return ""
         }
@@ -2066,15 +2073,15 @@ export default {
 
       switch (this.state) {
         case this.isGroup && this.states.EDIT_AVAILABILITY:
-          return "Toggle which calendars are used. Click and drag to edit your availability."
+          return "Wybierz, które kalendarze są używane. Kliknij i przeciągnij, aby zmienić swoją dostępność."
         case this.states.EDIT_AVAILABILITY:
-          const daysOrTimes = this.event.daysOnly ? "days" : "times"
+          const daysOrTimes = this.event.daysOnly ? "dni" : "godziny"
           if (this.availabilityType === availabilityTypes.IF_NEEDED) {
-            return `Kliknij i przeciągnij, aby dodać "if needed" ${daysOrTimes} w kolorze żółtym.`
+            return `Kliknij i przeciągnij, aby zaznaczyć ${daysOrTimes} „w razie potrzeby” (na żółto).`
           }
-          return `Kliknij i przeciągnij, aby dodać "available" ${daysOrTimes} w kolorze zielonym.`
+          return `Kliknij i przeciągnij, aby zaznaczyć ${daysOrTimes}, w których jesteś dostępny (na zielono).`
         case this.states.SCHEDULE_EVENT:
-          return "Kliknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie Google Calendar w tych godzinach."
+          return "Kliknij i przeciągnij na kalendarzu, aby zaplanować wydarzenie w Kalendarzu Google w tych godzinach."
         default:
           return ""
       }
@@ -2273,12 +2280,18 @@ export default {
   },
   methods: {
     ...mapMutations(["setAuthUser"]),
-    ...mapActions(["showInfo", "showError", "showUpgradeDialog"]),
+    ...mapActions(["showInfo", "showError"]),
 
     // -----------------------------------
     //#region Date
     // -----------------------------------
 
+    /** Returns the selected timezone's offset at the given date (DST-aware, unlike this.timezoneOffset) */
+    getTimezoneOffsetAt(date) {
+      // Weekly and group dates are reference dates, so the viewed week's offset applies
+      if (!this.isSpecificDates) return this.timezoneOffset
+      return getTimezoneOffsetForDate(this.curTimezone, date)
+    },
     /** Returns a date object from the dayindex and hoursoffset given */
     getDateFromDayHoursOffset(dayIndex, hoursOffset) {
       return getDateHoursOffset(this.days[dayIndex].dateObject, hoursOffset)
@@ -2452,9 +2465,15 @@ export default {
       if (!timeMin || !timeMax) return
 
       // Fetch responses between timeMin and timeMax
-      const url = `/events/${
+      let url = `/events/${
         this.event._id
       }/responses?timeMin=${timeMin.toISOString()}&timeMax=${timeMax.toISOString()}`
+
+      // Add guestName query parameter if user is a guest
+      if (this.guestName && this.guestName.length > 0) {
+        url += `&guestName=${encodeURIComponent(this.guestName)}`
+      }
+
       get(url)
         .then((responses) => {
           this.fetchedResponses = responses
@@ -2462,7 +2481,7 @@ export default {
         })
         .catch((err) => {
           this.showError(
-            "There was an error fetching availability! Please refresh the page."
+            "Wystąpił błąd podczas pobierania dostępności! Odśwież stronę."
           )
         })
     },
@@ -2847,6 +2866,7 @@ export default {
           payload.guest = true
           payload.name = guestPayload.name
           payload.email = guestPayload.email
+
           localStorage[this.guestNameKey] = guestPayload.name
         }
       }
@@ -2896,7 +2916,7 @@ export default {
           this.signUpBlocksByDay.flat().length ===
         0
       ) {
-        this.showError("Please add at least one sign-up block!")
+        this.showError("Dodaj co najmniej jeden slot!")
         return false
       }
 
@@ -3356,11 +3376,14 @@ export default {
               if (!this.event.daysOnly) {
                 const date = this.getDateFromRowCol(row, col)
                 if (date) {
-                  date.setTime(date.getTime() - this.timezoneOffset * 60 * 1000)
+                  date.setTime(
+                    date.getTime() - this.getTimezoneOffsetAt(date) * 60 * 1000
+                  )
                   const startDate = dayjs(date).utc()
                   const endDate = dayjs(date)
                     .utc()
                     .add(this.timeslotDuration, "minutes")
+
                   const timeFormat =
                     this.timeType === timeTypes.HOUR12 ? "h:mm A" : "HH:mm"
                   let dateFormat
@@ -3369,11 +3392,14 @@ export default {
                   } else {
                     dateFormat = "ddd"
                   }
-                  this.tooltipContent = `${startDate.format(
+
+                  const formattedTimeRange = `${startDate.format(
                     dateFormat
                   )} ${startDate.format(timeFormat)} to ${endDate.format(
                     timeFormat
                   )}`
+
+                  this.tooltipContent = formattedTimeRange
                 }
               }
             }
@@ -3397,6 +3423,51 @@ export default {
 
       // End drag if mouse left time grid
       this.endDrag()
+    },
+    /** Returns all valid displayed time ranges using existing logic (for validation for set slots)
+     * Returns an object that maps time slot Date objects to their row/col coordinates:
+     * - Map keys: time slot startTime Date objects (using getTime() as the key)
+     * - Map values: { row, col, startTime, endTime } objects
+     */
+    getAllValidTimeRanges() {
+      const timeSlotToRowCol = new Map()
+
+      // Skip if event is daysOnly (no time slots)
+      if (this.event.daysOnly) {
+        return timeSlotToRowCol
+      }
+
+      // Iterate through all displayed days (columns)
+      for (let col = 0; col < this.days.length; col++) {
+        // Iterate through all displayed times (rows)
+        for (let row = 0; row < this.times.length; row++) {
+          // Use existing getDateFromRowCol method - returns UTC Date representing the local time
+          // For example, if event is 9 AM PST, this returns 2026-12-21T17:00:00.000Z (9 AM PST = 17:00 UTC)
+          const date = this.getDateFromRowCol(row, col)
+          if (!date) continue
+
+          // getDateFromRowCol already returns the correct UTC Date representing the local time
+          // No need to adjust - use it directly and add timeslot duration
+          const startDate = dayjs(date).utc()
+          const endDate = dayjs(date)
+            .utc()
+            .add(this.timeslotDuration, "minutes")
+
+          // Convert dayjs UTC objects to Date objects using UTC milliseconds directly
+          const startTime = new Date(startDate.valueOf())
+          const endTime = new Date(endDate.valueOf())
+
+          // Map the startTime (using getTime() as key) to its row/col coordinates
+          timeSlotToRowCol.set(startTime.getTime(), {
+            row,
+            col,
+            startTime, // Date object matching exactly what hover tooltip displays
+            endTime, // Date object (startTime + timeslotDuration)
+          })
+        }
+      }
+
+      return timeSlotToRowCol
     },
     //#endregion
 
@@ -3447,7 +3518,7 @@ export default {
     async saveGuestName() {
       const newName = this.newGuestName.trim()
       if (newName.length === 0) {
-        this.showError("Guest name cannot be empty")
+        this.showError("Imię gościa nie może być puste")
         return
       }
       if (newName === this.curGuestId) {
@@ -3459,13 +3530,16 @@ export default {
           oldName: this.curGuestId,
           newName,
         })
+        // Store with event._id (current format used by guestNameKey)
         localStorage[this.guestNameKey] = newName
-        this.showInfo("Guest name updated successfully")
+        this.showInfo("Zmieniono imię gościa")
         this.editGuestNameDialog = false
         this.$emit("setCurGuestId", newName)
         this.refreshEvent()
       } catch (err) {
-        this.showError(err.message || "Failed to update guest name")
+        const errorMessage =
+          err.parsed?.error || err.message || "Nie udało się zmienić imienia gościa"
+        this.showError(errorMessage)
       }
     },
     refreshEvent() {
@@ -3487,15 +3561,6 @@ export default {
     /** Redirect user to Google Calendar to finish the creation of the event */
     confirmScheduleEvent(googleCalendar = true) {
       if (!this.curScheduledEvent) return
-      // if (!isPremiumUser(this.authUser)) {
-      //   this.showUpgradeDialog({
-      //     type: upgradeDialogTypes.SCHEDULE_EVENT,
-      //     data: {
-      //       scheduledEvent: this.curScheduledEvent,
-      //     },
-      //   })
-      //   return
-      // }
 
       this.$posthog.capture("schedule_event_confirmed")
       // Get start date, and end date from the area that the user has dragged out
@@ -3519,8 +3584,15 @@ export default {
         }
 
         // Transform startDate and endDate to be the current week offset
-        startDate = dateToDowDate(this.event.dates, startDate, offset, true)
-        endDate = dateToDowDate(this.event.dates, endDate, offset, true)
+        const shiftMs = getDowTimezoneShift(this.event, offset) * 60 * 1000
+        startDate = new Date(
+          dateToDowDate(this.event.dates, startDate, offset, true).getTime() +
+            shiftMs
+        )
+        endDate = new Date(
+          dateToDowDate(this.event.dates, endDate, offset, true).getTime() +
+            shiftMs
+        )
       }
 
       // Format email string separated by commas
@@ -3547,13 +3619,13 @@ export default {
         url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
           this.event.name
         )}&dates=${start}/${end}&details=${encodeURIComponent(
-          "\n\nThis event was scheduled with Timeful: https://timeful.app/e/"
+          `\n\nZaplanowano w Sałacie WRSS WIET: ${window.location.origin}/e/`
         )}${eventId}&ctz=${this.curTimezone.value}&add=${emailsString}`
       } else {
         url = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(
           this.event.name
         )}&body=${encodeURIComponent(
-          "\n\nThis event was scheduled with Timeful: https://timeful.app/e/" +
+          `\n\nZaplanowano w Sałacie WRSS WIET: ${window.location.origin}/e/` +
             eventId
         )}&startdt=${startDate.toISOString()}&enddt=${endDate.toISOString()}&location=${encodeURIComponent(
           this.event.location || ""
@@ -3570,18 +3642,16 @@ export default {
     //#region Drag Stuff
     // -----------------------------------
     normalizeXY(e) {
-      /* Normalize the touch event to be relative to element */
-      let pageX, pageY
+      /* Normalize the touch/mouse event to be relative to element */
+      let clientX, clientY
       if ("touches" in e) {
-        // is a touch event
-        ;({ pageX, pageY } = e.touches[0])
+        ;({ clientX, clientY } = e.touches[0])
       } else {
-        // is a mouse event
-        ;({ pageX, pageY } = e)
+        ;({ clientX, clientY } = e)
       }
       const { left, top } = e.currentTarget.getBoundingClientRect()
-      const x = pageX - left
-      const y = pageY - top - window.scrollY
+      const x = clientX - left
+      const y = clientY - top
       return { x, y }
     },
     clampRow(row) {
@@ -4265,10 +4335,12 @@ export default {
 
       // Set event dates to start at the new times
       for (let i = 0; i < this.event.dates.length; ++i) {
+        // Use each date's own offset so dates after a DST change keep the same local start time
         const date = new Date(this.event.dates[i])
-        date.setTime(date.getTime() - this.timezoneOffset * 60 * 1000)
+        const offset = this.getTimezoneOffsetAt(date)
+        date.setTime(date.getTime() - offset * 60 * 1000)
         date.setUTCHours(minHours, 0, 0, 0)
-        date.setTime(date.getTime() + this.timezoneOffset * 60 * 1000)
+        date.setTime(date.getTime() + offset * 60 * 1000)
         this.event.dates[i] = date.toISOString()
       }
 
@@ -4297,7 +4369,7 @@ export default {
       for (const time of times) {
         const timeDate = new Date(time)
         const date = new Date(
-          timeDate.getTime() - this.timezoneOffset * 60 * 1000
+          timeDate.getTime() - this.getTimezoneOffsetAt(timeDate) * 60 * 1000
         )
         const localHours = date.getUTCHours()
         if (localHours < minHours) {
@@ -4521,17 +4593,30 @@ export default {
     this.setTimeslotSize()
     addEventListener("resize", this.onResize)
     addEventListener("scroll", this.onScroll)
+
+    // Watch for layout changes (e.g. flex reflows) that resize
+    // the grid without triggering a window resize event
+    const dragSection = document.getElementById("drag-section")
+    if (dragSection) {
+      this._resizeObserver = new ResizeObserver(() => {
+        this.setTimeslotSize()
+      })
+      this._resizeObserver.observe(dragSection)
+    }
+
     if (!this.calendarOnly) {
-      const timesEl = document.getElementById("drag-section")
-      if (isTouchEnabled()) {
+      const timesEl = dragSection
+      if (timesEl && isTouchEnabled()) {
         timesEl.addEventListener("touchstart", this.startDrag)
         timesEl.addEventListener("touchmove", this.moveDrag)
         timesEl.addEventListener("touchend", this.endDrag)
         timesEl.addEventListener("touchcancel", this.endDrag)
       }
-      timesEl.addEventListener("mousedown", this.startDrag)
-      timesEl.addEventListener("mousemove", this.moveDrag)
-      timesEl.addEventListener("mouseup", this.endDrag)
+      if (timesEl) {
+        timesEl.addEventListener("mousedown", this.startDrag)
+        timesEl.addEventListener("mousemove", this.moveDrag)
+        timesEl.addEventListener("mouseup", this.endDrag)
+      }
     }
 
     // Parse sign up blocks and responses
@@ -4541,6 +4626,9 @@ export default {
     removeEventListener("click", this.deselectRespondents)
     removeEventListener("resize", this.onResize)
     removeEventListener("scroll", this.onScroll)
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect()
+    }
   },
   components: {
     AlertText,
@@ -4554,7 +4642,6 @@ export default {
     ToolRow,
     CalendarAccounts,
     RespondentsList,
-    Advertisement,
     GCalWeekSelector,
     WorkingHoursToggle,
     SignUpBlock,

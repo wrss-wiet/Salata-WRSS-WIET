@@ -10,7 +10,7 @@
       text
       @click="toggleShowCalendars"
     >
-      <span class="tw-mr-1 tw-text-base tw-font-medium">My calendars</span>
+      <span class="tw-mr-1 tw-text-base tw-font-medium">Moje kalendarze</span>
       <v-icon :class="`tw-rotate-${showCalendars ? '180' : '0'}`"
         >mdi-chevron-down</v-icon
       ></v-btn
@@ -19,7 +19,7 @@
       v-else
       class="tw-border-b tw-border-off-white tw-px-4 tw-py-3 tw-font-medium"
     >
-      My calendars
+      Moje kalendarze
     </div>
     <v-expand-transition>
       <span v-if="showCalendars || !toggleState">
@@ -43,44 +43,53 @@
             "
             @openRemoveDialog="openRemoveDialog"
           ></CalendarAccount>
+          <v-dialog
+            v-if="allowAddCalendarAccount"
+            v-model="addCalendarAccountDialog"
+            width="400"
+            content-class="tw-m-0"
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <div>
+                <v-btn
+                  text
+                  color="primary"
+                  :class="
+                    toggleState
+                      ? '-tw-ml-2 tw-mt-0 tw-w-min tw-px-2'
+                      : '-tw-ml-2 tw-w-fit tw-px-2'
+                  "
+                  v-bind="attrs"
+                  v-on="on"
+                  >+ Dodaj kalendarz</v-btn
+                >
+                <p class="tw-mb-0 tw-mt-1 tw-text-xs tw-text-dark-gray">
+                  Uczestnicy widzą tylko, kiedy jesteś dostępny. Szczegóły Twoich
+                  wydarzeń nigdy nie są udostępniane.
+                </p>
+              </div>
+            </template>
+            <CalendarTypeSelector
+              :visible="addCalendarAccountDialog"
+              @addGoogleCalendar="addGoogleCalendar"
+              @addOutlookCalendar="addOutlookCalendar"
+              @addedCalendar="addedCalendar"
+            />
+          </v-dialog>
         </div>
-        <v-dialog
-          v-if="allowAddCalendarAccount"
-          v-model="addCalendarAccountDialog"
-          width="400"
-          content-class="tw-m-0"
-        >
-          <template v-slot:activator="{ on, attrs }">
-            <v-btn
-              text
-              color="primary"
-              :class="
-                toggleState ? '-tw-ml-2 tw-mt-0 tw-w-min tw-px-2' : 'tw-w-full'
-              "
-              v-bind="attrs"
-              v-on="on"
-              >+ Add calendar</v-btn
-            >
-          </template>
-          <CalendarTypeSelector
-            @addGoogleCalendar="addGoogleCalendar"
-            @addedAppleCalendar="addedAppleCalendar"
-            @addOutlookCalendar="addOutlookCalendar"
-          />
-        </v-dialog>
       </span>
     </v-expand-transition>
     <v-dialog v-model="removeDialog" width="500" persistent>
       <v-card>
-        <v-card-title>Are you sure?</v-card-title>
+        <v-card-title>Czy na pewno?</v-card-title>
         <v-card-text class="tw-text-sm tw-text-dark-gray"
-          >Are you sure you want to remove
+          >Czy na pewno chcesz usunąć
           {{ removePayload.email }}?</v-card-text
         >
         <v-card-actions>
           <v-spacer />
-          <v-btn text @click="removeDialog = false">Cancel</v-btn>
-          <v-btn text color="error" @click="removeAccount">Remove</v-btn>
+          <v-btn text @click="removeDialog = false">Anuluj</v-btn>
+          <v-btn text color="error" @click="removeAccount">Usuń</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -155,10 +164,6 @@ export default {
         selectAccount: true,
       })
     },
-    addedAppleCalendar() {
-      this.addCalendarAccountDialog = false
-      this.calendarAccounts = this.authUser.calendarAccounts
-    },
     addOutlookCalendar() {
       signInOutlook({
         state: {
@@ -170,6 +175,10 @@ export default {
         },
         requestCalendarPermission: true,
       })
+    },
+    addedCalendar() {
+      this.addCalendarAccountDialog = false
+      this.calendarAccounts = this.authUser.calendarAccounts
     },
     openRemoveDialog(payload) {
       this.removeDialog = true
@@ -191,7 +200,7 @@ export default {
         .catch((err) => {
           console.error(err)
           this.showError(
-            "There was a problem removing this account! Please try again later."
+            "Wystąpił problem z usunięciem tego konta! Spróbuj ponownie później."
           )
         })
     },

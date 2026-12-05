@@ -8,7 +8,7 @@
     <v-card class="tw-p-4 sm:tw-p-6">
       <v-expand-transition>
         <div v-show="state === states.CHOICES">
-          <div class="mb-1 tw-text-md tw-text-center">
+          <div class="tw-text-md mb-1 tw-text-center">
             Jak chcesz dodać <br class="tw-block sm:tw-hidden" />
             swoją dostępność?
           </div>
@@ -26,6 +26,19 @@
                 />
                 <v-spacer />
                 Wypełnij z Kalendarza Google
+                <v-spacer />
+              </div>
+            </v-btn>
+            <v-btn block @click="autofillWithICS" class="tw-bg-white">
+              <div class="tw-flex tw-w-full tw-items-center tw-gap-2">
+                <v-icon
+                  class="tw-flex-initial"
+                  size="20"
+                >
+                  mdi-calendar-sync
+                </v-icon>
+                <v-spacer />
+                Uzupełnij z kalendarza ICS
                 <v-spacer />
               </div>
             </v-btn>
@@ -65,6 +78,13 @@
           @addedAppleCalendar="$emit('addedAppleCalendar')"
         />
       </v-expand-transition>
+      <v-expand-transition>
+        <ICSCredentials
+          v-if="state === states.ICS_CREDENTIALS"
+          @back="state = states.CHOICES"
+          @addedCalendar="$emit('addedICSCalendar')"
+        />
+      </v-expand-transition>
     </v-card>
   </v-dialog>
 </template>
@@ -75,6 +95,7 @@ import { mapActions, mapState } from "vuex"
 import CalendarPermissionsCard from "./CalendarPermissionsCard"
 import CreateAccount from "./CreateAccount"
 import AppleCredentials from "./AppleCredentials"
+import ICSCredentials from "./ICSCredentials"
 
 export default {
   name: "MarkAvailabilityDialog",
@@ -88,6 +109,7 @@ export default {
     CalendarPermissionsCard,
     CreateAccount,
     AppleCredentials,
+    ICSCredentials,
   },
 
   data() {
@@ -97,6 +119,7 @@ export default {
         GCAL_PERMISSIONS: "gcal_permissions", // present to user the gcal permissions we request
         CREATE_ACCOUNT_APPLE: "create_account_apple", // present to user the create account dialog
         APPLE_CREDENTIALS: "apple_credentials", // present to user the apple credentials dialog
+        ICS_CREDENTIALS: "ics_credentials", // present to user the ICS feed URL dialog
       },
       state: this.initialState,
     }
@@ -129,6 +152,10 @@ export default {
     autofillWithOutlook() {
       this.$posthog.capture("autofill_with_outlook_clicked")
       this.$emit("allowOutlookCalendar")
+    },
+    autofillWithICS() {
+      this.$posthog.capture("autofill_with_ics_clicked")
+      this.state = this.states.ICS_CREDENTIALS
     },
     showChoices() {
       this.state = this.states.CHOICES

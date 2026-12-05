@@ -50,7 +50,7 @@ w ciągu określonych dni.
         <v-text-field
           ref="name-field"
           v-model="name"
-          placeholder="Nazwa sałaty..."
+          placeholder="Nazwa Sałaty..."
           hide-details="auto"
           solo
           @keyup.enter="blurNameField"
@@ -177,14 +177,14 @@ w ciągu określonych dni.
                   solo
                   color="primary"
                 >
-                  <v-btn depressed v-show="!startOnMonday"> Sun </v-btn>
-                  <v-btn depressed> Mon </v-btn>
-                  <v-btn depressed> Tue </v-btn>
-                  <v-btn depressed> Wed </v-btn>
-                  <v-btn depressed> Thu </v-btn>
-                  <v-btn depressed> Fri </v-btn>
-                  <v-btn depressed> Sat </v-btn>
-                  <v-btn depressed v-show="startOnMonday"> Sun </v-btn>
+                  <v-btn depressed v-show="!startOnMonday"> Nd </v-btn>
+                  <v-btn depressed> Pn </v-btn>
+                  <v-btn depressed> Wt </v-btn>
+                  <v-btn depressed> Śr </v-btn>
+                  <v-btn depressed> Cz </v-btn>
+                  <v-btn depressed> Pt </v-btn>
+                  <v-btn depressed> Sb </v-btn>
+                  <v-btn depressed v-show="startOnMonday"> Nd </v-btn>
                 </v-btn-toggle>
               </v-input>
               <v-checkbox class="tw-mt-2" v-model="startOnMonday" hide-details>
@@ -199,7 +199,7 @@ w ciągu określonych dni.
         </div>
 
         <v-checkbox
-          v-if="!guestEvent && authUser"
+          v-if="emailNotificationsEnabled && !guestEvent && authUser"
           v-model="notificationsEnabled"
           hide-details
           class="tw-mt-2"
@@ -211,7 +211,7 @@ w ciągu określonych dni.
           </template>
         </v-checkbox>
         <v-checkbox
-          v-else-if="!guestEvent"
+          v-else-if="emailNotificationsEnabled && !guestEvent"
           disabled
           messages="test"
           off-icon="mdi-checkbox-blank-off-outline"
@@ -236,7 +236,7 @@ w ciągu określonych dni.
 
         <div class="tw-flex tw-flex-col tw-gap-2">
           <ExpandableSection
-            v-if="authUser && !guestEvent"
+            v-if="emailNotificationsEnabled && authUser && !guestEvent"
             label="Przypomnienia e-mail"
             v-model="showEmailReminders"
             :auto-scroll="dialog"
@@ -337,7 +337,7 @@ w ciągu określonych dni.
               <v-checkbox
                 v-if="authUser && !guestEvent"
                 v-model="blindAvailabilityEnabled"
-                messages="Pokaż tylko odpowiedzi twórcy wydarzenia"
+                messages="Odpowiedzi widoczne tylko dla twórcy"
               >
                 <template v-slot:label>
                   <span class="tw-text-sm tw-text-black">
@@ -376,7 +376,7 @@ w ciągu określonych dni.
                 </template>
               </v-checkbox>
               <v-checkbox
-                v-if="authUser && !guestEvent"
+                v-if="emailNotificationsEnabled && authUser && !guestEvent"
                 v-model="sendEmailAfterXResponsesEnabled"
                 hide-details
               >
@@ -385,7 +385,7 @@ w ciągu określonych dni.
                     :class="!sendEmailAfterXResponsesEnabled && 'tw-opacity-50'"
                     class="tw-flex tw-items-center tw-gap-x-2 tw-text-sm tw-text-very-dark-gray"
                   >
-                    <div>Email me after</div>
+                    <div>Wyślij mi email po</div>
                     <v-text-field
                       v-model="sendEmailAfterXResponses"
                       @click="
@@ -402,13 +402,13 @@ w ciągu określonych dni.
                       type="number"
                       min="1"
                     ></v-text-field>
-                    <div>responses</div>
+                    <div>odpowiedziach</div>
                   </div>
                 </template>
               </v-checkbox>
               <TimezoneSelector
                 v-model="timezone"
-                label="Timezone"
+                label="Strefa czasowa"
                 @input="trackTimezoneChange"
               />
             </div>
@@ -454,7 +454,12 @@ w ciągu określonych dni.
 </style>
 
 <script>
-import { eventTypes, dayIndexToDayString, authTypes } from "@/constants"
+import {
+  eventTypes,
+  dayIndexToDayString,
+  authTypes,
+  emailNotificationsEnabled,
+} from "@/constants"
 import {
   post,
   put,
@@ -476,9 +481,7 @@ import DatePicker from "@/components/DatePicker.vue"
 import SlideToggle from "./SlideToggle.vue"
 import AlertText from "@/components/AlertText.vue"
 import OverflowGradient from "@/components/OverflowGradient.vue"
-import { guestUserId } from "@/constants"
-import moment from "moment"
-
+import { allTimezones, guestUserId } from "@/constants"
 import dayjs from "dayjs"
 import utcPlugin from "dayjs/plugin/utc"
 import timezonePlugin from "dayjs/plugin/timezone"
@@ -522,7 +525,8 @@ export default {
     selectedDays: [],
     selectedDaysOfWeek: [],
     startOnMonday: prefersStartOnMonday(),
-    notificationsEnabled: true,
+    emailNotificationsEnabled,
+    notificationsEnabled: emailNotificationsEnabled,
 
     daysOnly: false,
     daysOnlyOptions: Object.freeze([
@@ -642,9 +646,9 @@ export default {
       this.specificTimesEnabled = false
       this.selectedDays = []
       this.selectedDaysOfWeek = []
-      this.notificationsEnabled = true
+      this.notificationsEnabled = emailNotificationsEnabled
       this.daysOnly = false
-      this.selectedDateOption = "Specific dates"
+      this.selectedDateOption = this.dateOptions.SPECIFIC
       this.emails = []
       this.showAdvancedOptions = false
       this.blindAvailabilityEnabled = false
@@ -700,19 +704,23 @@ export default {
           )
           for (const dayIndex of this.selectedDaysOfWeek) {
             const day = dayIndexToDayString[dayIndex]
-            let date = dayjs.tz(
+            const date = dayjs.tz(
               `${day} ${startTimeString}`,
               this.timezone.value
             )
 
-            // Check if cur date is NOT in daylight savings time
-            // because the dow days ARE in daylight savings time
-            if (!moment().isDST()) {
-              // Add one hour if not in DST
-              date = date.add(1, "hour")
+            if (this.timezone.value) {
+              // Store the wall-clock time on the June 2018 reference date. The event's
+              // timezone is saved too, so each viewed week can account for DST.
+              dates.push(date.toDate())
+            } else {
+              // No timezone name to save, so bake in the current DST offset instead
+              const refOffset = date.utcOffset()
+              const currentOffset = dayjs().utcOffset()
+              dates.push(
+                date.subtract(currentOffset - refOffset, "minutes").toDate()
+              )
             }
-
-            dates.push(date.toDate())
           }
         }
       }
@@ -738,6 +746,9 @@ export default {
         startOnMonday: this.startOnMonday,
         timeIncrement: this.timeIncrement,
         creatorPosthogId: this.$posthog?.get_distinct_id(),
+      }
+      if (type === eventTypes.DOW && this.timezone.value) {
+        payload.timezone = this.timezone.value
       }
 
       const posthogPayload = {
@@ -868,9 +879,31 @@ export default {
       if (this.event) {
         this.name = this.event.name
 
+        // Weekly events with a saved timezone are edited in that timezone
+        const dowTimezone =
+          this.event.type === eventTypes.DOW ? this.event.timezone : null
+        const toLocalDate = (date) =>
+          dowTimezone
+            ? new Date(
+                dayjs(date).tz(dowTimezone).format("YYYY-MM-DDTHH:mm:ss[Z]")
+              )
+            : getDateWithTimezone(date)
+        if (dowTimezone) {
+          const offset = dayjs().tz(dowTimezone).utcOffset()
+          const hr = `${(offset / 60) ^ 0}:${
+            offset % 60 === 0 ? "00" : Math.abs(offset % 60)
+          }`
+          this.timezone = {
+            value: dowTimezone,
+            label: allTimezones[dowTimezone] ?? dowTimezone,
+            gmtString: `(GMT${hr.includes("-") ? hr : `+${hr}`})`,
+            offset,
+          }
+        }
+
         // Set start time, accounting for the timezone
         this.startTime = Math.floor(
-          dateToTimeNum(getDateWithTimezone(this.event.dates[0]), true)
+          dateToTimeNum(toLocalDate(this.event.dates[0]), true)
         )
         this.startTime %= 24
 
@@ -912,7 +945,7 @@ export default {
             this.selectedDateOption = this.dateOptions.DOW
             const selectedDaysOfWeek = []
             for (let date of this.event.dates) {
-              date = getDateWithTimezone(date)
+              date = toLocalDate(date)
 
               if (this.event.startOnMonday && date.getUTCDay() === 0) {
                 selectedDaysOfWeek.push(7)

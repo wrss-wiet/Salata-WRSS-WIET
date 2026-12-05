@@ -90,7 +90,7 @@ export default {
     } catch (err) {
       switch (err.error) {
         case errors.EventNotFound:
-          this.showError("Określone zdarzenie nie istnieje!")
+          this.showError("Ta grupa nie istnieje!")
           this.$router.replace({ name: "home" })
           return
       }

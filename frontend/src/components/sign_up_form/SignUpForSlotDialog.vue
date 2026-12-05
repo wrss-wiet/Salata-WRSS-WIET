@@ -7,7 +7,7 @@
   >
     <v-card>
       <v-card-title class="tw-flex">
-        <div>Dołącz do slotu <span v-if="!authUser">jako</span></div>
+        <div>Zapisz się na slot <span v-if="!authUser">jako</span></div>
         <v-spacer />
         <v-btn icon @click="$emit('input', false)">
           <v-icon>mdi-close</v-icon>
@@ -30,7 +30,7 @@
               v-model="name"
               @keyup.enter="submit"
               :rules="nameRules"
-              placeholder="Wprowadź swoje imię..."
+              placeholder="Wpisz swoje imię..."
               autofocus
               hide-details="auto"
               autocomplete="off"
@@ -41,23 +41,23 @@
               v-model="email"
               @keyup.enter="submit"
               :rules="emailRules"
-              placeholder="Wprowadź swój email..."
-              hint="Twórca wydarzenia zbiera adresy e-mail. Nigdy nie udostępnimy Twojego adresu e-mail nikomu ani nie będziemy się z Tobą kontaktować w żaden inny sposób."
+              placeholder="Wpisz swój e-mail..."
+              hint="Twórca wydarzenia poprosił o Twój e-mail. Będzie widoczny tylko dla niego."
               persistent-hint
               solo
             ></v-text-field>
           </div>
 
           <div>
-            UWAGA: Po dołączeniu do slotu,
+            UWAGA: Po zapisaniu się na slot
             <span class="tw-font-bold"
-              >musisz skontaktować się z twórcą zapisu, aby edytować
-              swój slot.</span
+              >zmiana zapisu będzie możliwa tylko przez kontakt z twórcą
+              zapisów.</span
             >
           </div>
 
           <div v-if="event.blindAvailabilityEnabled">
-            Twórca rejestracji ukrył uczestników przed sobą.
+            Twórca zapisów ukrył uczestników przed sobą nawzajem.
             <span class="tw-font-bold"
               >Twoje imię będzie widoczne tylko dla Ciebie.</span
             >
@@ -71,7 +71,7 @@
               :dark="formValid"
               :disabled="!formValid"
             >
-              Dołącz do slotu
+              Zapisz się
             </v-btn>
           </div>
         </v-form>
@@ -121,13 +121,13 @@ export default {
       console.log(this.signUpBlock)
       // Set rules only on submit
       this.nameRules = [
-        (name) => !!name || "Name is required",
+        (name) => !!name || "Imię jest wymagane",
         // (name) =>
-        //   !this.signUpBlock.respondents.includes(name) || "Name already taken",
+        //   !this.signUpBlock.respondents.includes(name) || "To imię jest już zajęte",
       ]
       this.emailRules = [
-        (email) => !!email || "Email is required",
-        (email) => !!validateEmail(email) || "Invalid email",
+        (email) => !!email || "E-mail jest wymagany",
+        (email) => !!validateEmail(email) || "Nieprawidłowy adres e-mail",
       ]
 
       this.$nextTick(() => {
@@ -152,7 +152,7 @@ export default {
     name() {
       // Default rules before submitting
       this.nameRules = [
-        // (name) => !this.respondents.includes(name) || "Name already taken",
+        // (name) => !this.respondents.includes(name) || "To imię jest już zajęte",
       ]
     },
     email() {

@@ -2,7 +2,7 @@
   <div>
     <v-container class="pa-5">
       <div class="tw-mb-3 tw-flex tw-justify-between">
-        <div class="headline font-weight-bold">Moi znajomi</div>
+        <div class="headline font-weight-bold">Moi Znajomi</div>
         <div class="headline tw-text-gray">
           Żądania
           <v-chip color="green" text-color="white">3</v-chip>

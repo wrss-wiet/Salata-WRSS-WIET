@@ -5,7 +5,7 @@
       <v-card-title>Logowanie przez Google nie jest obsługiwane</v-card-title>
       <v-card-text>
         <p>
-          Dzieje się tak zazwyczaj po otwarciu linku Timeful na Instagramie lub Messengerze.
+          Dzieje się tak zazwyczaj po otwarciu linku do Sałaty na Instagramie lub Messengerze.
         </p>
         <p>
           Aby obejść ten problem, kliknij trzy kropki w prawym górnym rogu, a

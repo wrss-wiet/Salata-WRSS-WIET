@@ -90,16 +90,16 @@ export default {
       })
         .then(async () => {
           await this.refreshAuthUser()
-          this.$emit("addedAppleCalendar")
+          this.$emit("addedCalendar")
 
           this.$posthog.capture("Apple Calendar Added")
         })
         .catch((err) => {
           if (err.error === errors.InvalidCredentials) {
-            this.showError("Your Apple ID or app password is incorrect.")
+            this.showError("Nieprawidłowy Apple ID lub hasło aplikacji.")
           } else {
             this.showError(
-              "An error occurred while adding your Apple Calendar! Please try again later."
+              "Wystąpił błąd podczas dodawania Kalendarza Apple! Spróbuj ponownie później."
             )
           }
         })

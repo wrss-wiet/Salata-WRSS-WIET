@@ -16,6 +16,7 @@
           <TimezoneSelector
             class="tw-w-full sm:tw-w-[unset]"
             :value="curTimezone"
+            :reference-date="timezoneReferenceDate"
             @input="(val) => $emit('update:curTimezone', val)"
           />
           <v-select
@@ -34,7 +35,7 @@
           v-if="isPhone && !event.daysOnly"
           class="tw-flex tw-basis-full tw-items-center tw-gap-x-2 tw-py-4"
         >
-          Show
+          Pokaż
           <v-select
             :value="mobileNumDays"
             @input="$emit('update:mobileNumDays', $event)"
@@ -46,7 +47,7 @@
             dense
             hide-details
           />
-          at a time
+          naraz
         </div>
 
         <template v-if="state !== states.EDIT_AVAILABILITY && isPhone">
@@ -133,22 +134,6 @@
         </template>
       </div>
     </div>
-
-    <!-- <Advertisement
-      class="tw-mt-5 sm:tw-mt-10"
-      :ownerId="event.ownerId"
-    ></Advertisement> -->
-
-    <!-- <div v-if="!isPremiumUser">
-      <ins
-        class="adsbygoogle"
-        style="display: block"
-        data-ad-client="ca-pub-4082178684015354"
-        data-ad-slot="7343574524"
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      ></ins>
-    </div> -->
   </div>
 </template>
 
@@ -156,11 +141,10 @@
 import TimezoneSelector from "./TimezoneSelector.vue"
 import GCalWeekSelector from "./GCalWeekSelector.vue"
 import { isPhone } from "@/utils"
-import Advertisement from "../event/Advertisement.vue"
 import ExpandableSection from "../ExpandableSection.vue"
 import EventOptions from "./EventOptions.vue"
 import { timeTypes, guestUserId } from "@/constants"
-import { mapState, mapGetters } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   name: "ToolRow",
@@ -176,6 +160,7 @@ export default {
     isWeekly: { type: Boolean, required: true },
     calendarPermissionGranted: { type: Boolean, required: true },
     weekOffset: { type: Number, required: true },
+    timezoneReferenceDate: { type: Date, required: false, default: null },
     numResponses: { type: Number, required: true },
     mobileNumDays: { type: Number, default: 3 }, // The number of days to show at a time on mobile
     allowScheduleEvent: { type: Boolean, required: true },
@@ -186,15 +171,14 @@ export default {
   components: {
     TimezoneSelector,
     GCalWeekSelector,
-    Advertisement,
     ExpandableSection,
     EventOptions,
   },
 
   data: () => ({
     mobileNumDaysOptions: [
-      { label: "3 days", value: 3 },
-      { label: "7 days", value: 7 },
+      { label: "3 dni", value: 3 },
+      { label: "7 dni", value: 7 },
     ],
     timeTypeOptions: [
       { label: "12h", value: timeTypes.HOUR12 },
@@ -202,28 +186,8 @@ export default {
     ],
   }),
 
-  mounted() {
-    // Initialize Google Ads only for non-premium users
-    // if (!this.isPremiumUser) {
-    //   this.$nextTick(() => {
-    //     this.initializeAd()
-    //  })
-    // }
-  },
-
-  methods: {
-    initializeAd() {
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({})
-      } catch (e) {
-        console.error('AdSense error:', e)
-      }
-    }
-  },
-
   computed: {
     ...mapState(["authUser"]),
-    ...mapGetters(["isPremiumUser"]),
     isPhone() {
       return isPhone(this.$vuetify)
     },

@@ -9,7 +9,7 @@
       item-text="queryString"
       item-value="queryString"
       class="tw-mt-2 tw-text-sm"
-      placeholder="Wpisz adres e-mail i naciśnij enter..."
+      placeholder="Wpisz adres e-mail i naciśnij..."
       multiple
       append-icon=""
       solo
@@ -107,17 +107,6 @@ export default {
      * Searches contacts based on the query string if the user has access to contacts.
      */
     searchContacts() {
-      // if (this.hasContactsAccess) {
-      //   if (this.timeout) clearTimeout(this.timeout)
-      //   this.timeout = setTimeout(() => {
-      //     get(`/user/searchContacts?query=${this.query}`).then((results) => {
-      //       this.searchedContacts = results
-      //       this.searchedContacts.map((contact) => {
-      //         contact["queryString"] = this.contactToQueryString(contact)
-      //       })
-      //     })
-      //   }, this.searchDebounceTime)
-      // }
       return
     },
     /**

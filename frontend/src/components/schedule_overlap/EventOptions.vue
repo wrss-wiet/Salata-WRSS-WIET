@@ -16,7 +16,7 @@
       >
         <template v-slot:label>
           <div class="tw-text-sm tw-text-black">
-            Pokaż najlepsze {{ event.daysOnly ? "dni" : "czasy" }}
+            Pokaż najlepsze {{ event.daysOnly ? "dni" : "godziny" }}
           </div>
         </template>
       </v-switch>
@@ -30,7 +30,7 @@
       >
         <template v-slot:label>
           <div class="tw-text-sm tw-text-black">
-            Ukryj "if needed" {{ event.daysOnly ? "dni" : "czasy" }}
+            Ukryj {{ event.daysOnly ? "dni" : "godziny" }} „w razie potrzeby”
           </div>
         </template>
       </v-switch>

@@ -95,7 +95,7 @@ export const dataURItoBlob = (dataURI) => {
 /** Reformats the given event object to the format we want */
 export const processEvent = (event) => {
   let startDate = event.dates[0]
-  if (event.type === eventTypes.DOW) {
+  if (event.type === eventTypes.DOW || event.type === eventTypes.GROUP) {
     startDate = dateToDowDate(event.dates, startDate, 0, true)
   }
 
@@ -213,19 +213,6 @@ export const lightOrDark = (color) => {
   }
 }
 
-/** Returns whether the given user is a premium user */
-export const isPremiumUser = (authUser) => {
-  if (!authUser) return false
-
-  if (authUser.stripeCustomerId) {
-    if (authUser.isPremium !== null) {
-      return authUser.isPremium
-    }
-    return true
-  }
-  return false
-}
-
 /** Adds an event ID to the 'eventsCreated' list in localStorage */
 export const addEventToCreatedList = (eventId) => {
   let eventsCreated = getEventsCreated()
@@ -289,4 +276,41 @@ function weekStartLocale(locale) {
     /^([a-z]{2,3})(?:-([a-z]{3})(?=$|-))?(?:-([a-z]{4})(?=$|-))?(?:-([a-z]{2}|\d{3})(?=$|-))?/i
   )
   return weekStart(parts[4], parts[1])
+}
+
+/**
+ * Kopiuje tekst do schowka.
+ * navigator.clipboard działa tylko na HTTPS (i localhost), więc na zwykłym HTTP
+ * używamy starszej metody przez ukryte pole tekstowe i document.execCommand("copy").
+ * Zwraca true, jeśli kopiowanie się udało.
+ */
+export const copyToClipboard = async (text) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch (err) {
+      // spróbuj metody zapasowej poniżej
+    }
+  }
+
+  const textarea = document.createElement("textarea")
+  textarea.value = text
+  textarea.setAttribute("readonly", "")
+  textarea.style.position = "fixed"
+  textarea.style.top = "0"
+  textarea.style.left = "0"
+  textarea.style.opacity = "0"
+  document.body.appendChild(textarea)
+  textarea.focus()
+  textarea.select()
+
+  let copied = false
+  try {
+    copied = document.execCommand("copy")
+  } catch (err) {
+    copied = false
+  }
+  document.body.removeChild(textarea)
+  return copied
 }

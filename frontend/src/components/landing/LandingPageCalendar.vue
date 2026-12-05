@@ -74,17 +74,17 @@ export default {
         {
           startDate: getDateWithTimeNum(day1, 9),
           endDate: getDateWithTimeNum(day1, 10),
-          summary: "Coffee with Jen",
+          summary: "Kawa z Kasią",
         },
         {
           startDate: getDateWithTimeNum(day2, 11),
           endDate: getDateWithTimeNum(day2, 14),
-          summary: "Karaoke with friends",
+          summary: "Karaoke ze znajomymi",
         },
         {
           startDate: getDateWithTimeNum(day3, 13),
           endDate: getDateWithTimeNum(day3, 17),
-          summary: "Study session",
+          summary: "Nauka do kolokwium",
         },
       ]
 
@@ -92,7 +92,7 @@ export default {
         events.push({
           startDate: getDateWithTimeNum(day3, 20.5),
           endDate: getDateWithTimeNum(day3, 22),
-          summary: "Hackathon meeting",
+          summary: "Spotkanie WRSS",
         })
       }
 

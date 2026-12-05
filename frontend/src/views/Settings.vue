@@ -47,7 +47,8 @@
       <div class="tw-flex tw-flex-col tw-gap-5">
         <div
           class="tw-text-xl tw-font-medium tw-text-dark-green sm:tw-text-2xl"
-        >Dostęp do kalendarza
+        >
+          Dostęp do kalendarza
         </div>
         <div class="tw-flex tw-flex-col tw-gap-5 sm:tw-flex-row sm:tw-gap-28">
           <div class="tw-text-black">
@@ -153,7 +154,7 @@
               </div>
               <v-card-actions>
                 <v-spacer />
-                <v-btn text @click="deleteDialog = false">Cancel</v-btn>
+                <v-btn text @click="deleteDialog = false">Anuluj</v-btn>
                 <v-btn
                   text
                   color="error"
@@ -172,7 +173,7 @@
 
 <script>
 import { mapState, mapActions } from "vuex"
-import { _delete, patch, isPhone, get } from "@/utils"
+import { _delete, patch, isPhone } from "@/utils"
 import CalendarAccounts from "@/components/settings/CalendarAccounts.vue"
 
 export default {
@@ -191,14 +192,14 @@ export default {
     heading: ["Permission", "Purpose", "Requested When"],
     content: [
       [
-        "View all calendar events",
-        "Allows us to display the names/times of your calendar events",
-        "User tries to input availability automatically with Google Calendar",
+        "Wyświetlanie wszystkich wydarzeń z kalendarza",
+        "Pozwala nam pokazać nazwy i godziny wydarzeń z Twojego kalendarza",
+        "Gdy użytkownik chce automatycznie uzupełnić dostępność z Kalendarza Google",
       ],
       [
-        "View all calendars subscribed to",
-        "Allows us to display calendar events on all your calendars instead of just your primary calendar",
-        "User tries to input availability automatically with Google Calendar",
+        "Wyświetlanie wszystkich subskrybowanych kalendarzy",
+        "Pozwala nam pokazać wydarzenia ze wszystkich Twoich kalendarzy, a nie tylko z głównego",
+        "Gdy użytkownik chce automatycznie uzupełnić dostępność z Kalendarza Google",
       ],
     ],
 
@@ -225,21 +226,6 @@ export default {
 
   methods: {
     ...mapActions(["showError"]),
-    openBillingPortal() {
-      get(
-        `/stripe/billing-portal?customerId=${encodeURIComponent(
-          this.authUser.stripeCustomerId
-        )}&returnUrl=${encodeURIComponent(window.location.href)}`
-      )
-        .then((res) => {
-          window.location.href = res.url
-        })
-        .catch((err) => {
-          this.showError(
-            "Wystąpił problem z otwarciem portalu płatności! Proszę spróbować ponownie później."
-          )
-        })
-    },
     deleteAccount() {
       _delete(`/user`)
         .then(() => {

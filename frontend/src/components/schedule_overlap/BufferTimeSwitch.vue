@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="tw-mb-1 tw-text-sm tw-text-black">Buffer time</div>
+    <div class="tw-mb-1 tw-text-sm tw-text-black">Czas buforowy</div>
     <div class="tw-mb-2 tw-text-xs tw-text-dark-gray">
-      Add time around calendar events
+      Dodaj zapas czasu przed i po wydarzeniach z kalendarza
     </div>
     <v-switch
       id="buffer-time-switch"

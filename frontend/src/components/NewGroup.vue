@@ -12,7 +12,8 @@
         <div
           v-if="dialog && showHelp"
           class="tw-text-xs tw-font-normal tw-italic tw-text-dark-gray"
-        >Idealny do przeglądania tygodniowej dostępności kalendarza
+        >
+          Idealny do przeglądania tygodniowej dostępności kalendarza
         </div>
       </div>
       <v-spacer />
@@ -86,14 +87,14 @@
               solo
               color="primary"
             >
-              <v-btn depressed v-show="!startOnMonday"> Sun </v-btn>
-              <v-btn depressed> Mon </v-btn>
-              <v-btn depressed> Tue </v-btn>
-              <v-btn depressed> Wed </v-btn>
-              <v-btn depressed> Thu </v-btn>
-              <v-btn depressed> Fri </v-btn>
-              <v-btn depressed> Sat </v-btn>
-              <v-btn depressed v-show="startOnMonday"> Sun </v-btn>
+              <v-btn depressed v-show="!startOnMonday"> Nd </v-btn>
+              <v-btn depressed> Pn </v-btn>
+              <v-btn depressed> Wt </v-btn>
+              <v-btn depressed> Śr </v-btn>
+              <v-btn depressed> Cz </v-btn>
+              <v-btn depressed> Pt </v-btn>
+              <v-btn depressed> Sb </v-btn>
+              <v-btn depressed v-show="startOnMonday"> Nd </v-btn>
             </v-btn-toggle>
           </v-input>
           <v-checkbox class="tw-mt-2" v-model="startOnMonday" hide-details>
@@ -132,7 +133,7 @@
           <v-expand-transition>
             <div v-show="showAdvancedOptions">
               <div class="tw-my-2">
-                <TimezoneSelector v-model="timezone" label="Timezone" />
+                <TimezoneSelector v-model="timezone" label="Strefa czasowa" />
               </div>
             </div>
           </v-expand-transition>
@@ -227,12 +228,12 @@ export default {
   computed: {
     ...mapState(["authUser"]),
     nameRules() {
-      return [(v) => !!v || "Group name is required"]
+      return [(v) => !!v || "Nazwa grupy jest wymagana"]
     },
     selectedDaysRules() {
       return [
         (selectedDays) =>
-          selectedDays.length > 0 || "Please select at least one day",
+          selectedDays.length > 0 || "Wybierz co najmniej jeden dzień",
       ]
     },
     formEmpty() {
@@ -314,7 +315,13 @@ export default {
       for (const dayIndex of this.selectedDaysOfWeek) {
         const day = dayIndexToDayString[dayIndex]
         const date = dayjs.tz(`${day} ${startTimeString}`, this.timezone.value)
-        dates.push(date.toDate())
+
+        // The reference dates (dayIndexToDayString) are from June 2018, which may have
+        // a different DST offset than the current date. Adjust so the stored UTC time
+        // corresponds to the user's current timezone offset.
+        const refOffset = date.utcOffset()
+        const currentOffset = dayjs().tz(this.timezone.value).utcOffset()
+        dates.push(date.subtract(currentOffset - refOffset, 'minutes').toDate())
       }
 
       this.loading = true
@@ -360,7 +367,7 @@ export default {
           })
           .catch((err) => {
             this.showError(
-              "There was a problem creating that group! Please try again later."
+              "Wystąpił problem podczas tworzenia grupy! Spróbuj ponownie później."
             )
             console.error(err)
           })
@@ -394,7 +401,7 @@ export default {
           })
           .catch((err) => {
             this.showError(
-              "Wystąpił problem podczas edycji tej grupy! Spróbuj ponownie później."
+              "Wystąpił problem podczas edytowania grupy! Spróbuj ponownie później."
             )
           })
           .finally(() => {
@@ -425,7 +432,13 @@ export default {
     updateFieldsFromEvent() {
       if (this.event) {
         this.name = this.event.name
-        this.startTime = Math.floor(dateToTimeNum(this.event.dates[0]))
+
+        // Set start time, accounting for the timezone
+        this.startTime = Math.floor(
+          dateToTimeNum(getDateWithTimezone(this.event.dates[0]), true)
+        )
+        this.startTime %= 24
+
         this.endTime = (this.startTime + this.event.duration) % 24
         this.startOnMonday = this.event.startOnMonday
 

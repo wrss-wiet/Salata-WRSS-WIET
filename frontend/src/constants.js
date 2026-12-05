@@ -9,6 +9,9 @@ export const errors = Object.freeze({
   UserDoesNotExist: "user-does-not-exist",
   EventNotFound: "event-not-found",
   InvalidCredentials: "invalid-credentials",
+  OtpExpired: "otp-expired",
+  OtpInvalidCode: "otp-invalid-code",
+  OtpTooManyAttempts: "otp-too-many-attempts",
 })
 
 // Auth types
@@ -44,12 +47,7 @@ export const calendarTypes = Object.freeze({
   GOOGLE: "google",
   APPLE: "apple",
   OUTLOOK: "outlook",
-})
-
-export const upgradeDialogTypes = Object.freeze({
-  CREATE_EVENT: "create-event",
-  SCHEDULE_EVENT: "schedule-event",
-  UPGRADE_MANUALLY: "upgrade-manually",
+  ICS: "ics"
 })
 
 export const timeslotDurations = Object.freeze({
@@ -99,10 +97,10 @@ export const allTimezones = Object.freeze({
   "America/Dawson": "Dawson, Yukon",
   "America/Chihuahua": "Chihuahua, La Paz, Mazatlan",
   "America/Phoenix": "Arizona",
-  "America/Chicago": "Central Time",
+  "America/Chicago": "Central Time (US & Canada)",
   "America/Regina": "Saskatchewan",
   "America/Mexico_City": "Guadalajara, Mexico City, Monterrey",
-  "America/Belize": "Central America",
+  "America/Belize": "Central America (Belize, Guatemala)",
   "America/New_York": "Eastern Time",
   "America/Bogota": "Bogota, Lima, Quito",
   "America/Caracas": "Caracas, La Paz",
@@ -114,6 +112,7 @@ export const allTimezones = Object.freeze({
   "America/Argentina/Buenos_Aires": "Buenos Aires, Georgetown",
   "America/Godthab": "Greenland",
   "America/Los_Angeles": "Pacific Time",
+  "America/Vancouver": "Pacific Time (British Columbia)",
   "Atlantic/Azores": "Azores",
   "Atlantic/Cape_Verde": "Cape Verde Islands",
   GMT: "UTC",
@@ -175,4 +174,11 @@ export const allTimezones = Object.freeze({
 
 export const guestUserId = "000000000000000000000000"
 
-export const numFreeEvents = 99
+export const urlRegex = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/
+
+/**
+ * Powiadomienia i przypomnienia e-mail (Listmonk + Google Cloud Tasks).
+ * Sałata nie ma skonfigurowanej wysyłki maili, więc te opcje są ukryte w formularzach.
+ * Ustaw na true dopiero po skonfigurowaniu Listmonka (LISTMONK_* i LISTMONK_ENABLED=true w server/.env).
+ */
+export const emailNotificationsEnabled = false

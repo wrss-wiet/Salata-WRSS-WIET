@@ -49,7 +49,7 @@ export const signInOutlook = ({
   state = {},
   requestCalendarPermission = false,
 }) => {
-  const clientId = "d27c1c46-4be7-45c4-ad98-626b2fa3a527"
+  const clientId = process.env.VUE_APP_MICROSOFT_CLIENT_ID
   const tenant = "common"
   const redirectUri = encodeURIComponent(`${window.location.origin}/auth`)
 

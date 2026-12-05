@@ -6,9 +6,9 @@
       <!-- Header -->
       <div class="tw-mb-16 sm:tw-mb-28">
         <div class="tw-flex tw-items-center tw-pt-5">
-            <div class="tw-flex tw-items-center tw-mb-1">
-              <span class="tw-text-2xl tw-font-bold tw-mr-7">Sałata WRSS WIET</span>
-            </div>
+          <div class="tw-flex tw-items-center tw-mb-1">
+            <span class="tw-text-2xl tw-font-bold tw-mr-7">Sałata WRSS WIET</span>
+          </div>
 
           <v-spacer />
 
@@ -17,7 +17,7 @@
             <div v-if="authUser" class="tw-ml-2">
               <AuthUserMenu />
             </div>
-            <v-btn v-else text @click="signIn">Zaloguj się</v-btn>
+            <v-btn v-else text :to="{ name: 'sign-in' }">Zaloguj się</v-btn>
           </LandingPageHeader>
         </div>
 
@@ -66,10 +66,11 @@
                   >kalendarzem</span
                 >
               </template>
-              <span
+              <span>
                 >Sałata pozwala zintegrować i wypełnić dostępność na podstawie Google
-                Calendar<br class="tw-hidden sm:tw-block" /></span
-              > </v-tooltip
+                Calendar<br class="tw-hidden sm:tw-block" />
+              </span> 
+            </v-tooltip
             >.
           </div>
         </div>
@@ -140,7 +141,7 @@
         <div
           class="tw-mb-4 tw-text-center tw-text-2xl tw-font-medium sm:tw-text-3xl lg:tw-text-4xl"
         >
-          how-to
+          Jak to działa?
         </div>
         <div
           v-for="(step, i) in howItWorksSteps"
@@ -162,7 +163,11 @@
     <Footer />
 
     <!-- Sign in dialog -->
-    <SignInDialog v-model="signInDialog" @signIn="_signIn" />
+    <SignInDialog
+      v-model="signInDialog"
+      @signIn="_signIn"
+      @emailSignIn="_emailSignIn"
+    />
 
     <!-- New event dialog -->
     <NewDialog v-model="newDialog" no-tabs @signIn="signIn" />
@@ -204,7 +209,7 @@ import { calendarTypes } from "@/constants"
 import { vueVimeoPlayer } from "vue-vimeo-player"
 import Footer from "@/components/Footer.vue"
 import PronunciationMenu from "@/components/PronunciationMenu.vue"
-import { mapState } from "vuex"
+import { mapState, mapMutations } from "vuex"
 import AuthUserMenu from "@/components/AuthUserMenu.vue"
 import FormerlyKnownAs from "@/components/FormerlyKnownAs.vue"
 
@@ -216,6 +221,7 @@ export default {
   },
 
   components: {
+    FormerlyKnownAs,
     LandingPageCalendar,
     Header,
     NumberBullet,
@@ -229,7 +235,6 @@ export default {
     Footer,
     PronunciationMenu,
     AuthUserMenu,
-    FormerlyKnownAs,
   },
 
   data: () => ({
@@ -256,7 +261,27 @@ export default {
   },
 
   methods: {
+    ...mapMutations(["setAuthUser"]),
     loadRiveAnimation() {
+      // if (!this.rive) {
+      //   this.rive = new Rive({
+      //     src: "/rive/schej.riv",
+      //     canvas: document.querySelector("canvas"),
+      //     autoplay: false,
+      //     stateMachines: "wave",
+      //     onLoad: () => {
+      //       // r.resizeDrawingSurfaceToCanvas()
+      //     },
+      //   })
+      //   setTimeout(() => {
+      //     this.showSchejy = true
+      //     setTimeout(() => {
+      //       this.rive.play("wave")
+      //     }, 1000)
+      //   }, 4000)
+      // } else {
+      //   this.rive.play("wave")
+      // }
     },
     _signIn(calendarType) {
       if (calendarType === calendarTypes.GOOGLE) {
@@ -266,8 +291,17 @@ export default {
         signInOutlook({ state: null, selectAccount: true })
       }
     },
+    _emailSignIn(user) {
+      this.setAuthUser(user)
+      this.$posthog?.identify(user._id, {
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+      })
+      this.$router.replace({ name: "home" })
+    },
     signIn() {
-      this.signInDialog = true
+      this.$router.push({ name: "sign-in" })
     },
     openHowItWorksDialog() {
       this.showHowItWorksDialog = true

@@ -7,10 +7,12 @@
           <img src="@/assets/wiet-wrss.svg" alt="Sałata WRSS WIET" class="tw-w-20 tw-h-20 tw-mr-5 tw-filter tw-invert tw-brightness-0 tw-opacity-90" />
           <span class="tw-text-2xl tw-font-extrabold">Sałata WRSS WIET</span>
         </div>
+        <!-- Links -->
         <div class="tw-text-[13px] tw-text-white/90 tw-leading-relaxed">
           Narzędzie do koordynacji dostępności oraz planowania wspólnych wydarzeń WRSS WIET AGH.<br>
           Współpracuje z <a href="https://github.com/m-walas/Harmobot" class="tw-underline hover:tw-text-white" target="_blank">Harmobot</a> – aplikacją do automatycznego układania grafiku na podstawie dostępności z Sałaty.
         </div>
+        <!-- Articles -->
         <div class="tw-mt-1 tw-text-xs tw-text-white/70 tw-font-bold">
           Fork projektu <a href="https://github.com/schej-it/timeful.app" class="tw-underline hover:tw-text-white" target="_blank">timeful.app</a>
           autorstwa <a href="https://github.com/jonathanzliu/" class="tw-underline hover:tw-text-white" target="_blank">@jonathanzliu</a>

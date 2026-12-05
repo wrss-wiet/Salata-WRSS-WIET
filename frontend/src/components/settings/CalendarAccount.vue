@@ -14,6 +14,7 @@
             hide-details
           />
           <div
+            v-if="hasSubCalendars"
             class="-tw-ml-2 tw-h-fit tw-w-fit tw-cursor-pointer"
             @click="
               () => {
@@ -70,7 +71,7 @@
     <!-- Sub-calendar accounts -->
 
     <v-expand-transition>
-      <div v-if="showSubCalendars" class="tw-space-y-2 tw-bg-[#EBF7EF] tw-py-2">
+      <div v-if="hasSubCalendars && showSubCalendars" class="tw-space-y-2 tw-bg-[#EBF7EF] tw-py-2">
         <div
           v-for="(subCalendar, id) in account.subCalendars"
           :key="id"
@@ -136,6 +137,9 @@ export default {
         this.toggleState
       )
     },
+    hasSubCalendars() {
+      return this.account.calendarType !== calendarTypes.ICS
+    },
     accountHasError() {
       const account =
         this.calendarEventsMap?.[
@@ -149,11 +153,11 @@ export default {
     },
     reauthenticateBtnText() {
       if (this.account.calendarType == calendarTypes.GOOGLE) {
-        return "Calendar access not granted, click to reauthenticate"
+        return "Brak dostępu do kalendarza, kliknij, aby zalogować się ponownie"
       } else if (this.account.calendarType == calendarTypes.APPLE) {
-        return "Error with Apple Calendar account, click to remove"
+        return "Błąd konta Kalendarza Apple, kliknij, aby usunąć"
       } else if (this.account.calendarType == calendarTypes.OUTLOOK) {
-        return "Error with Outlook Calendar account, click to remove"
+        return "Błąd konta Kalendarza Outlook, kliknij, aby usunąć"
       }
     },
   },
@@ -200,7 +204,7 @@ export default {
           subCalendarId,
         }).catch((err) => {
           this.showError(
-            "There was a problem with toggling your calendar account! Please try again later."
+            "Wystąpił problem z przełączeniem konta kalendarza! Spróbuj ponownie później."
           )
         })
       } else {
@@ -223,7 +227,7 @@ export default {
           enabled,
         }).catch((err) => {
           this.showError(
-            "There was a problem with toggling your calendar account! Please try again later."
+            "Wystąpił problem z przełączeniem konta kalendarza! Spróbuj ponownie później."
           )
         })
       } else {

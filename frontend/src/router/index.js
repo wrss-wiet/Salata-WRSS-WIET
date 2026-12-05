@@ -47,6 +47,17 @@ const routes = [
     props: true,
   },
   {
+    path: "/sign-in",
+    name: "sign-in",
+    component: () => import("@/views/SignIn.vue"),
+  },
+  {
+    path: "/sign-up",
+    name: "sign-up",
+    component: () => import("@/views/SignIn.vue"),
+    props: { initialIsSignUp: true },
+  },
+  {
     path: "/auth",
     name: "auth",
     component: () => import("@/views/Auth.vue"),
@@ -60,16 +71,6 @@ const routes = [
     path: "/cookie-settings",
     name: "cookie-settings",
     component: () => import("@/components/CookieSettings.vue"),
-  },
-  {
-    path: "/stripe-redirect",
-    name: "stripe-redirect",
-    component: () => import("@/views/StripeRedirect.vue"),
-  },
-  {
-    path: "/test",
-    name: "test",
-    component: () => import("@/views/Test.vue"),
   },
   {
     path: "*",
@@ -86,7 +87,7 @@ const router = new VueRouter({
 
 router.beforeEach(async (to, from, next) => {
   const authRoutes = ["home", "settings"]
-  const noAuthRoutes = []
+  const noAuthRoutes = ["sign-in", "sign-up"]
   try {
     await get("/auth/status")
 

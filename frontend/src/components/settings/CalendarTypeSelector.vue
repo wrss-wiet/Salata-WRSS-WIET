@@ -3,7 +3,7 @@
     <v-expand-transition>
       <div v-show="state === states.PICK_CALENDAR">
         <v-card-title class="tw-px-0 tw-pt-0"
-          >Choose a calendar provider</v-card-title
+          >Wybierz dostawcę kalendarza</v-card-title
         >
         <v-card-text class="tw-p-0">
           <div class="tw-flex tw-flex-col tw-gap-2">
@@ -16,7 +16,7 @@
                   src="@/assets/google_logo.svg"
                 />
                 <v-spacer />
-                Google Calendar
+                Kalendarz Google
                 <v-spacer />
               </div>
             </v-btn>
@@ -29,20 +29,20 @@
                   src="@/assets/apple_logo.svg"
                 />
                 <v-spacer />
-                Apple Calendar
+                Kalendarz Apple
                 <v-spacer />
               </div>
             </v-btn>
-            <v-btn block @click="$emit('addOutlookCalendar')">
+            <v-btn block @click="state = states.ICS_CREDENTIALS">
               <div class="tw-flex tw-w-full tw-items-center tw-gap-2">
-                <v-img
+                <v-icon
                   class="tw-flex-initial"
-                  width="20"
-                  height="20"
-                  src="@/assets/outlook_logo.svg"
-                />
+                  size="20"
+                >
+                  mdi-calendar-sync
+                </v-icon>
                 <v-spacer />
-                Outlook Calendar
+                Kalendarz ICS (link)
                 <v-spacer />
               </div>
             </v-btn>
@@ -54,7 +54,14 @@
       <AppleCredentials
         v-if="state === states.APPLE_CREDENTIALS"
         @back="state = states.PICK_CALENDAR"
-        @addedAppleCalendar="$emit('addedAppleCalendar')"
+        @addedCalendar="$emit('addedCalendar')"
+      />
+    </v-expand-transition>
+    <v-expand-transition>
+      <ICSCredentials
+        v-if="state === states.ICS_CREDENTIALS"
+        @back="state = states.PICK_CALENDAR"
+        @addedCalendar="$emit('addedCalendar')"
       />
     </v-expand-transition>
   </v-card>
@@ -62,12 +69,21 @@
 
 <script>
 import AppleCredentials from "@/components/calendar_permission_dialogs/AppleCredentials.vue"
+import ICSCredentials from "@/components/calendar_permission_dialogs/ICSCredentials.vue";
 
 export default {
   name: "CalendarTypeSelector",
 
   components: {
     AppleCredentials,
+    ICSCredentials
+  },
+
+  props: {
+    visible: {
+      type: Boolean,
+      default: true,
+    },
   },
 
   data() {
@@ -75,9 +91,18 @@ export default {
       states: {
         PICK_CALENDAR: "pick-calendar",
         APPLE_CREDENTIALS: "apple-credentials",
+        ICS_CREDENTIALS: "ics-credentials",
       },
       state: "pick-calendar",
     }
+  },
+
+  watch: {
+    visible(val) {
+      if (!val) {
+        this.state = this.states.PICK_CALENDAR
+      }
+    },
   },
 }
 </script>

@@ -10,8 +10,8 @@
     color="#333"
     content-class="tw-flex tw-items-center tw-gap-x-2"
   >
-    Enjoying Timeful? Help us reach more people by upvoting our Reddit post and
-    leaving a comment with your thoughts :)
+    Podoba Ci się Timeful? Pomóż dotrzeć do większej liczby osób: zagłosuj na
+    nasz post na Reddicie i zostaw komentarz :)
     <v-btn
       :href="redditUrl"
       target="_blank"
@@ -19,7 +19,7 @@
       color="#FF4501"
       @click="trackRedditClick"
     >
-      Upvote
+      Zagłosuj
       <v-icon small class="-tw-mr-px -tw-mt-px">mdi-arrow-up-bold</v-icon>
     </v-btn>
     <template v-slot:action="{ attrs }">
@@ -70,8 +70,7 @@ export default {
     $route: {
       immediate: true,
       handler() {
-        const showOnRoute =
-          this.$route.name === "home" || this.$route.name === "event"
+        const showOnRoute = this.$route.name === "home" // || this.$route.name === "event"
         const userHasDismissed =
           localStorage.getItem(this.localStorageKey) === "true"
 

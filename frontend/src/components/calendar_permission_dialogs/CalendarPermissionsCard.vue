@@ -53,8 +53,8 @@ export default {
   name: "CalendarPermissionsCard",
 
   props: {
-    cancelLabel: { type: String, default: "Cancel" },
-    allowLabel: { type: String, default: "Allow" },
+    cancelLabel: { type: String, default: "Anuluj" },
+    allowLabel: { type: String, default: "Zezwól" },
   },
 }
 </script>

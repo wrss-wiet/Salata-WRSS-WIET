@@ -1,21 +1,8 @@
 <template>
   <div class="tw-rounded-md tw-px-6 tw-py-4 sm:tw-mx-4 sm:tw-bg-[#f3f3f366]">
     <div class="tw-mb-3 tw-flex tw-items-center tw-justify-between">
-      <div class="tw-flex tw-flex-col">
-        <div
-          class="tw-text-xl tw-font-medium tw-text-dark-green sm:tw-text-2xl"
-        >
-          Dashboard
-        </div>
-        <div
-          v-if="!isPremiumUser"
-          class="tw-flex tw-items-baseline tw-gap-2 tw-text-sm tw-font-normal tw-text-very-dark-gray"
-        >
-          <div>
-            {{ authUser?.numEventsCreated }} / {{ numFreeEvents }} darmowe sałaty
-            utworzone w tym miesiącu
-          </div>
-        </div>
+      <div class="tw-text-xl tw-font-medium tw-text-dark-green sm:tw-text-2xl">
+        Dashboard
       </div>
       <v-btn
         text
@@ -147,7 +134,7 @@
     </div>
     <v-dialog v-model="deleteDialog" max-width="400">
       <v-card>
-        <v-card-title>Usunąć "{{ folderToDelete.name }}"?</v-card-title>
+        <v-card-title>Usuń "{{ folderToDelete.name }}"?</v-card-title>
         <v-card-text
           >Czy na pewno chcesz usunąć ten folder? Wszystkie wydarzenia, których jesteś właścicielem w tym folderze, również zostaną usunięte.</v-card-text
         >
@@ -164,14 +151,14 @@
         <v-card-text>
           <v-text-field
             v-model="newFolderName"
-            label="Folder name"
-            placeholder="Untitled folder"
+            label="Nazwa folderu"
+            placeholder="Nienazwany folder"
             autofocus
             @keydown.enter="confirmFolderDialog"
             hide-details
           ></v-text-field>
           <div class="tw-mt-4">
-            <span class="tw-text-gray-500 tw-text-sm">Color</span>
+            <span class="tw-text-gray-500 tw-text-sm">Kolor</span>
             <div class="tw-mt-2 tw-flex tw-gap-x-3">
               <div
                 v-for="color in folderColors"
@@ -200,14 +187,9 @@
 </template>
 
 <script>
-import { mapState, mapActions, mapGetters } from "vuex"
+import { mapState, mapActions } from "vuex"
 import draggable from "vuedraggable"
-import {
-  eventTypes,
-  folderColors,
-  numFreeEvents,
-  upgradeDialogTypes,
-} from "@/constants"
+import { eventTypes, folderColors } from "@/constants"
 import EventItem from "@/components/EventItem.vue"
 import ObjectID from "bson-objectid"
 
@@ -232,15 +214,11 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(["isPremiumUser"]),
     ...mapState(["authUser", "events", "groupsEnabled", "folders"]),
     orderedFolders() {
       return this.folders.sort((a, b) => {
         return a.name.localeCompare(b.name)
       })
-    },
-    numFreeEvents() {
-      return numFreeEvents
     },
     folderColors() {
       return folderColors
@@ -312,10 +290,10 @@ export default {
       return eventsByFolder
     },
     folderDialogTitle() {
-      return this.isEditingFolder ? "Edit folder" : "New folder"
+      return this.isEditingFolder ? "Edytuj folder" : "Nowy folder"
     },
     folderDialogConfirmText() {
-      return this.isEditingFolder ? "Save" : "Create"
+      return this.isEditingFolder ? "Zapisz" : "Stwórz"
     },
     allFolders() {
       const folders = this.folders.map((folder) => ({
@@ -323,7 +301,7 @@ export default {
         id: folder._id,
         type: "regular",
         name: folder.name,
-        emptyMessage: "No events in this folder",
+        emptyMessage: "Brak sałat w tym folderze",
       }))
 
       // Only show "no-folder" section if there are events
@@ -331,8 +309,8 @@ export default {
         folders.push({
           id: "no-folder",
           type: "no-folder",
-          name: "No folder",
-          emptyMessage: "No events",
+          name: "Bez folderu",
+          emptyMessage: "Brak sałat",
         })
       }
 
@@ -341,8 +319,8 @@ export default {
         folders.push({
           id: "archived",
           type: "archived",
-          name: "Archived",
-          emptyMessage: "No archived events",
+          name: "Archiwum",
+          emptyMessage: "Brak zarchiwizowanych sałat",
         })
       }
 
@@ -353,7 +331,6 @@ export default {
   methods: {
     ...mapActions([
       "createFolder",
-      "showUpgradeDialog",
       "deleteFolder",
       "setEventFolder",
       "updateFolder",
@@ -466,11 +443,6 @@ export default {
     confirmDelete() {
       this.$store.dispatch("deleteFolder", this.folderToDelete._id)
       this.deleteDialog = false
-    },
-    openUpgradeDialog() {
-      this.showUpgradeDialog({
-        type: upgradeDialogTypes.UPGRADE_MANUALLY,
-      })
     },
   },
   created() {

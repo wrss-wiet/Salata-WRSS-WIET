@@ -11,21 +11,21 @@
           class="tw-mb-4 tw-text-center"
         />
         <h1 class="tw-mb-2 tw-text-center tw-text-xl tw-font-medium">
-          {{ owner.firstName ?? "" }} invited you to join <br />"{{
+          {{ owner.firstName ?? "" }} zaprasza Cię do grupy <br />„{{
             event.name
-          }}"
+          }}”
         </h1>
         <div class="tw-text-center tw-text-dark-gray">
-          Join the group now to share your real-time <br v-if="!isPhone" />
-          calendar availability with each other!
+          Dołącz do grupy, aby na bieżąco dzielić się <br v-if="!isPhone" />
+          dostępnością z kalendarza!
         </div>
       </div>
       <v-btn @click="join" color="primary" class="tw-mb-8"
-        >Join with Google Calendar</v-btn
+        >Dołącz przez Kalendarz Google</v-btn
       >
       <div class="tw-text-center tw-text-dark-gray">
-        Already have a Timeful account?
-        <a @click="signIn" class="tw-underline">Sign in</a>
+        Masz już konto?
+        <a @click="signIn" class="tw-underline">Zaloguj się</a>
       </div>
 
       <v-dialog
@@ -120,8 +120,13 @@ export default {
   },
 
   async created() {
-    this.owner = await get(`/users/${this.event.ownerId}`)
-    this.loaded = true
+    try {
+      this.owner = await get(`/users/${this.event.ownerId}`)
+    } catch {
+      this.owner = { firstName: "", picture: "" }
+    } finally {
+      this.loaded = true
+    }
   },
 }
 </script>

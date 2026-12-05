@@ -4,9 +4,7 @@
     <v-menu v-if="authUser" offset-y left>
       <template v-slot:activator="{ on }">
         <v-btn id="user-menu-btn" icon :width="size" :height="size" v-on="on">
-          <v-avatar :size="size">
-            <UserAvatarContent :user="authUser" :size="size" />
-          </v-avatar>
+          <UserAvatarContent :user="authUser" :size="size" />
         </v-btn>
       </template>
       <v-list class="py-0" :dense="isPhone">
@@ -15,14 +13,13 @@
             <strong>{{ `${authUser.firstName} ${authUser.lastName}` }}</strong>
           </v-list-item-title>
         </v-list-item>
-        <v-list-item id="add-team-member-btn" @click="addTeamMember">
+        <!-- <v-list-item id="add-team-member-btn" @click="addTeamMember">
           <v-list-item-title class="tw-flex tw-items-center tw-gap-1">
             <v-icon class="tw-mr-1" small color="black"
               >mdi-account-plus</v-icon
             >
             Dodaj członka zespołu
-          </v-list-item-title>
-        </v-list-item>
+        </v-list-item> -->
         <v-list-item id="settings-btn" @click="goToSettings">
           <v-list-item-title class="tw-flex tw-items-center tw-gap-1">
             <v-icon class="tw-mr-1" small color="black">mdi-cog</v-icon>

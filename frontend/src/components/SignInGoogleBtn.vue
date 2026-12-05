@@ -115,7 +115,7 @@ export default {
   emits: ["click"],
 
   props: {
-    text: { type: String, default: "Continue with Google" },
+    text: { type: String, default: "Kontynuuj przez Google" },
   },
 }
 </script>

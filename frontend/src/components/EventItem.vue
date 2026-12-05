@@ -99,7 +99,7 @@
                   />
                   <v-checkbox
                     v-model="duplicateDialogOptions.copyAvailability"
-                    label="Kopiuj dyspozycje"
+                    label="Kopiuj odpowiedzi"
                     :disabled="duplicateDialogOptions.loading"
                     hide-details
                     class="tw-mt-2"
@@ -144,7 +144,7 @@
               </template>
               <v-list dense class="tw-py-1">
                 <v-list-item @click="moveEventToFolder(null)" class="tw-pr-1">
-                  <v-list-item-title>Brak folderów</v-list-item-title>
+                  <v-list-item-title>Bez folderu</v-list-item-title>
                   <v-list-item-action v-if="folderId === null">
                     <v-icon small>mdi-check</v-icon>
                   </v-list-item-action>
@@ -165,7 +165,7 @@
             <v-divider />
             <v-list-item @click="_archiveEvent">
               <v-list-item-title>{{
-                event.isArchived ? "Nie archiwizuj" : "Archiwizuj"
+                event.isArchived ? "Przywróć z archiwum" : "Archiwizuj"
               }}</v-list-item-title>
             </v-list-item>
             <v-dialog v-model="removeDialog" width="400" persistent>
@@ -182,15 +182,16 @@
                 </v-list-item>
               </template>
               <v-card>
-                <v-card-title>Czy jesteś pewien?</v-card-title>
+                <v-card-title>Czy jesteś pewny?</v-card-title>
                 <v-card-text
-                  >Czy na pewno chcesz usunąć {{ typeText }}?</v-card-text
+                  >Czy na pewno chcesz usunąć
+                  {{ typeText }}?</v-card-text
                 >
                 <v-card-actions>
                   <v-spacer />
                   <v-btn text @click="removeDialog = false">Anuluj</v-btn>
                   <v-btn text color="error" @click="removeEvent"
-                    >Jestem pewien</v-btn
+                    >Jestem pewny</v-btn
                   >
                 </v-card-actions>
               </v-card>
@@ -206,7 +207,13 @@
 </template>
 
 <script>
-import { getDateRangeStringForEvent, _delete, isPhone, post } from "@/utils"
+import {
+  getDateRangeStringForEvent,
+  _delete,
+  isPhone,
+  post,
+  copyToClipboard,
+} from "@/utils"
 import { mapActions, mapState } from "vuex"
 import { eventTypes } from "@/constants"
 
@@ -293,12 +300,16 @@ export default {
       })
       this.showMenu = false
     },
-    copyLink() {
+    async copyLink() {
       /* Copies event link to clipboard */
-      navigator.clipboard.writeText(
+      const copied = await copyToClipboard(
         `${window.location.origin}/e/${this.event.shortId ?? this.event._id}`
       )
-      this.showInfo("Link skopiowany do schowka!")
+      if (copied) {
+        this.showInfo("Link skopiowany do schowka!")
+      } else {
+        this.showError("Nie udało się skopiować linku.")
+      }
       this.showMenu = false
     },
     isPhone() {
@@ -348,7 +359,7 @@ export default {
         })
         .catch((err) => {
           this.showError(
-            "Wystąpił problem z duplikowaniem tego wydarzenia! Spróbuj ponownie później."
+            "Wystąpił problem ze zduplikowaniem tego wydarzenia! Spróbuj ponownie później."
           )
         })
         .finally(() => {

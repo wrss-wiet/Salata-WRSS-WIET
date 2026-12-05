@@ -2,7 +2,7 @@
   <v-dialog v-model="dialog" max-width="400px" content-class="tw-m-0">
     <v-card>
       <v-card-title>
-        <span class="tw-text-xl tw-font-medium">Oops! Feature Not Ready</span>
+        <span class="tw-text-xl tw-font-medium">Ups! Ta funkcja nie jest jeszcze gotowa</span>
         <v-spacer />
         <v-btn
           absolute
@@ -14,11 +14,11 @@
         </v-btn>
       </v-card-title>
       <v-card-text class="tw-text-very-dark-gray">
-        You've caught us a bit early! We're considering adding folders to
-        Timeful, and will do so once we get enough demand from users.
+        Trochę za wcześnie! Rozważamy dodanie folderów i zrobimy to,
+        gdy będzie na nie wystarczające zapotrzebowanie.
         <v-textarea
           v-model="folderUsageFeedback"
-          label="What would you like to use folders for?"
+          label="Do czego chcesz używać folderów?"
           rows="3"
           class="tw-mt-4"
           outlined
@@ -27,8 +27,8 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn text @click="dialog = false">Close</v-btn>
-        <v-btn color="primary" @click="submitFeedback">Submit</v-btn>
+        <v-btn text @click="dialog = false">Zamknij</v-btn>
+        <v-btn color="primary" @click="submitFeedback">Wyślij</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -67,7 +67,7 @@ export default {
         // Optionally, you can clear the textarea and close the dialog
         this.folderUsageFeedback = ""
         this.dialog = false
-        this.showInfo("Thanks for your input!")
+        this.showInfo("Dziękujemy za opinię!")
       } else {
         // Optionally, handle empty feedback (e.g., show a message)
         console.log("Feedback is empty")

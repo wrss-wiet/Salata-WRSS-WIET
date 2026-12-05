@@ -36,8 +36,8 @@
             v-model="email"
             @keyup.enter="submit"
             :rules="emailRules"
-            placeholder="Wprowadź swój adres e-mail..."
-            hint="Twórca wydarzenia zbiera adresy e-mail. Nigdy nie udostępnimy Twojego adresu e-mail nikomu ani nie skontaktujemy się z Tobą w żaden sposób."
+            placeholder="Wpisz swój email..."
+            hint="Twórca wydarzenia poprosił o Twój e-mail. Będzie widoczny tylko dla niego."
             persistent-hint
             solo
           ></v-text-field>
@@ -92,12 +92,12 @@ export default {
     submit() {
       // Set rules only on submit
       this.nameRules = [
-        (name) => !!name || "Name is required",
-        (name) => !this.respondents.includes(name) || "Name already taken",
+        (name) => !!name || "Imię jest wymagane",
+        (name) => !this.respondents.includes(name) || "To imię jest już zajęte",
       ]
       this.emailRules = [
-        (email) => !!email || "Email is required",
-        (email) => !!validateEmail(email) || "Invalid email",
+        (email) => !!email || "E-mail jest wymagany",
+        (email) => !!validateEmail(email) || "Nieprawidłowy adres e-mail",
       ]
 
       this.$nextTick(() => {
@@ -122,7 +122,7 @@ export default {
     name() {
       // Default rules before submitting
       this.nameRules = [
-        (name) => !this.respondents.includes(name) || "Name already taken",
+        (name) => !this.respondents.includes(name) || "To imię jest już zajęte",
       ]
     },
     email() {

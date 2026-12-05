@@ -3,12 +3,20 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VUE_APP_GOOGLE_CLIENT_ID: ${VUE_APP_GOOGLE_CLIENT_ID}
+        VUE_APP_MICROSOFT_CLIENT_ID: ${VUE_APP_MICROSOFT_CLIENT_ID}
     container_name: salata-frontend
     restart: always
     ports:
       - "8080:8080"
     volumes:
-      - shared_dist:/usr/share/nginx/html
+      - frontend_template:/shared
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
     build:
@@ -16,24 +24,26 @@ services:
       dockerfile: Dockerfile
     container_name: salata-backend
     restart: always
-    ports:
-      - "3002:3002"
+    expose:
+      - "3002"
     depends_on:
-      - mongodb
-      - frontend
+      mongodb:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+        restart: true
     env_file:
       - ./server/.env
-    environment:
-      - LOCAL_FRONTEND_ON_BACKEND=true 
     volumes:
-      - shared_dist:/frontend/dist
+      - frontend_template:/frontend/dist:ro
+    environment:
+      - FRONTEND_DIST=/frontend/dist
+      - CORS_ORIGINS=https://salata.wiet.pl
 
   mongodb:
     image: mongo:7.0
     container_name: salata-mongodb
     restart: always
-    ports:
-      - "27017:27017"
     env_file:
       - ./server/.env
     volumes:
@@ -47,4 +57,4 @@ services:
 
 volumes:
   mongodb_data:
-  shared_dist:
+  frontend_template:

@@ -1,10 +1,15 @@
 import Vue from "vue"
 import Vuetify from "vuetify/lib"
+import pl from "vuetify/lib/locale/pl"
 import tailwind from "../../tailwind.config"
 
 Vue.use(Vuetify)
 
 export default new Vuetify({
+  lang: {
+    locales: { pl },
+    current: "pl",
+  },
   theme: {
     themes: {
       light: {

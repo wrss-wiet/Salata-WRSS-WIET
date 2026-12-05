@@ -1,10 +1,14 @@
 <template>
   <v-app>
-    <DiscordBanner />
+    <CookieConsent />
     <AutoSnackbar color="error" :text="error" />
     <AutoSnackbar color="tw-bg-blue" :text="info" />
     <SignInNotSupportedDialog v-model="webviewDialog" />
-    <SignInDialog v-model="signInDialog" @signIn="_signIn" />
+    <SignInDialog
+      v-model="signInDialog"
+      @signIn="_signIn"
+      @emailSignIn="_emailSignIn"
+    />
     <NewDialog
       v-model="newDialogOptions.show"
       :type="newDialogOptions.openNewGroup ? 'group' : 'event'"
@@ -12,7 +16,7 @@
       :no-tabs="newDialogOptions.eventOnly"
       :folder-id="newDialogOptions.folderId"
     />
-    <CookieConsent />
+
     <div
       v-if="showHeader"
       class="tw-fixed tw-z-40 tw-h-14 tw-w-screen tw-bg-white sm:tw-h-16"
@@ -29,7 +33,7 @@
 
         <v-spacer />
 
-        <v-btn
+        <v-btn 
           v-if="$route.name === 'event'"
           id="top-right-create-btn"
           text
@@ -197,7 +201,7 @@ html {
 </style>
 
 <script>
-import { mapMutations, mapState, mapActions, mapGetters } from "vuex"
+import { mapMutations, mapState, mapActions } from "vuex"
 import {
   get,
   getLocation,
@@ -205,14 +209,8 @@ import {
   post,
   signInGoogle,
   signInOutlook,
-  isPremiumUser,
 } from "@/utils"
-import {
-  authTypes,
-  calendarTypes,
-  eventTypes,
-  numFreeEvents,
-} from "@/constants"
+import { authTypes, calendarTypes, eventTypes } from "@/constants"
 import AutoSnackbar from "@/components/AutoSnackbar"
 import AuthUserMenu from "@/components/AuthUserMenu.vue"
 import SignInNotSupportedDialog from "@/components/SignInNotSupportedDialog.vue"
@@ -227,7 +225,7 @@ export default {
 
   metaInfo: {
     htmlAttrs: {
-      lang: "en-US",
+      lang: "pl",
     },
   },
 
@@ -250,14 +248,7 @@ export default {
   }),
 
   computed: {
-    ...mapGetters(["isPremiumUser"]),
-    ...mapState([
-      "authUser",
-      "error",
-      "info",
-      "enablePaywall",
-      "newDialogOptions",
-    ]),
+    ...mapState(["authUser", "error", "info", "newDialogOptions"]),
     isPhone() {
       return isPhone(this.$vuetify)
     },
@@ -265,6 +256,8 @@ export default {
       return (
         this.$route.name !== "landing" &&
         this.$route.name !== "auth" &&
+        this.$route.name !== "sign-in" &&
+        this.$route.name !== "sign-up" &&
         this.$route.name !== "privacy-policy"
       )
     },
@@ -288,14 +281,9 @@ export default {
     ...mapMutations([
       "setAuthUser",
       "setSignUpFormEnabled",
-      "setPricingPageConversion",
-      "setEnablePaywall",
       "setFeatureFlagsLoaded",
     ]),
-    ...mapActions([
-      "getEvents",
-      "createNew",
-    ]),
+    ...mapActions(["getEvents", "createNew"]),
     handleScroll(e) {
       this.scrollY = window.scrollY
     },
@@ -315,7 +303,10 @@ export default {
           this.webviewDialog = true
           return
         }
-        this.signInDialog = true
+        this.$router.push({ name: "sign-in" })
+        // this.signInDialog = true
+      } else {
+        this.$router.push({ name: "sign-in" })
       }
     },
     _signIn(calendarType) {
@@ -349,15 +340,21 @@ export default {
         }
       }
     },
+    _emailSignIn(user) {
+      this.setAuthUser(user)
+      this.$posthog?.identify(user._id, {
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+      })
+      if (this.$route.name === "landing") {
+        this.$router.push({ name: "home" })
+      }
+    },
     setFeatureFlags() {
       if (!this.$posthog) return
 
       // this.setSignUpFormEnabled(this.$posthog.isFeatureEnabled("sign-up-form"))
-      // this.setPricingPageConversion(
-      // this.$posthog.getFeatureFlag("pricing-page-conversion")
-      // )
-      // )
-      // this.setEnablePaywall(this.$posthog.isFeatureEnabled("enable-paywall"))
       this.setFeatureFlagsLoaded(true)
     },
     trackFeedbackClick() {
