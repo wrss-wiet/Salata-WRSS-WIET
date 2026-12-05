@@ -110,7 +110,22 @@ export const getDateWithTimezone = (date) => {
   let timezone = localStorage["timezone"]
   if (timezone) timezone = JSON.parse(timezone)
 
-  if (timezone) {
+  // Rok dat referencyjnych sałat tygodniowych (dayIndexToDayString, czerwiec 2018).
+  // Dla nich zostaje stare zachowanie, bo starsze sałaty tygodniowe zapisywały godziny
+  // z "wbudowanym" bieżącym przesunięciem.
+  const dowReferenceYear = new Date(dayIndexToDayString[0]).getUTCFullYear()
+
+  if (timezone?.value && date.getUTCFullYear() !== dowReferenceYear) {
+    // Przesunięcie strefy obowiązujące w dniu tej daty, więc z uwzględnieniem
+    // czasu letniego/zimowego (np. Europe/Warsaw: +60 zimą, +120 latem)
+    let offset = timezone.offset
+    try {
+      offset = dayjs(date).tz(timezone.value).utcOffset()
+    } catch (err) {
+      // nieznana strefa - zostaje zapisane przesunięcie
+    }
+    date.setTime(date.getTime() + offset * 60 * 1000)
+  } else if (timezone) {
     date.setTime(date.getTime() + timezone.offset * 60 * 1000)
   } else {
     date.setTime(date.getTime() - new Date().getTimezoneOffset() * 60 * 1000)
