@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -20,8 +21,10 @@ import (
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"schej.it/server/db"
 	"schej.it/server/logger"
+	"schej.it/server/models"
 	"schej.it/server/routes"
 	"schej.it/server/slackbot"
 	"schej.it/server/utils"
@@ -240,7 +243,13 @@ func noRouteHandler(indexPath string) gin.HandlerFunc {
 			if event != nil {
 				title := fmt.Sprintf("%s - Sałata WRSS WIET", event.Name)
 				params["title"] = title
-				params["ogTitle"] = title
+
+				// W podglądzie linku dodatkowo terminy, np. "eKawa (10.12 – 14.12.2026) - Sałata WRSS WIET"
+				ogTitle := title
+				if datesText := eventDatesText(event); datesText != "" {
+					ogTitle = fmt.Sprintf("%s (%s) - Sałata WRSS WIET", event.Name, datesText)
+				}
+				params["ogTitle"] = ogTitle
 
 				// Opis w podglądzie linku (Discord, Messenger itp.)
 				description := "Zaznacz, kiedy masz czas, a Sałata znajdzie termin pasujący całej grupie."
@@ -287,4 +296,71 @@ func truncateText(s string, max int) string {
 		return s
 	}
 	return strings.TrimSpace(string(runes[:max])) + "…"
+}
+
+// Zwraca krótki opis terminów sałaty do podglądu linku:
+// konkretne daty -> "10.12 – 14.12.2026" (albo "10.12.2026" dla jednego dnia),
+// sałaty tygodniowe i grupy -> dni tygodnia, np. "Pn, Śr, Pt".
+func eventDatesText(event *models.Event) string {
+	if len(event.Dates) == 0 {
+		return ""
+	}
+
+	warsaw, err := time.LoadLocation("Europe/Warsaw")
+	if err != nil {
+		warsaw = time.UTC
+	}
+	daysOnly := event.DaysOnly != nil && *event.DaysOnly
+
+	toTime := func(d primitive.DateTime) time.Time {
+		if daysOnly {
+			// Sałaty "tylko daty" są zapisane jako północ UTC danego dnia
+			return d.Time().UTC()
+		}
+		return d.Time().In(warsaw)
+	}
+
+	// Sałaty tygodniowe i grupy: daty są umowne (czerwiec 2018), liczy się tylko dzień tygodnia
+	if event.Type == models.DOW || event.Type == models.GROUP {
+		names := []string{"Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "Sb"}
+		seen := map[time.Weekday]bool{}
+		days := []time.Weekday{}
+		for _, d := range event.Dates {
+			weekday := toTime(d).Weekday()
+			if !seen[weekday] {
+				seen[weekday] = true
+				days = append(days, weekday)
+			}
+		}
+		// Kolejność od poniedziałku do niedzieli
+		sort.Slice(days, func(i, j int) bool {
+			return (days[i]+6)%7 < (days[j]+6)%7
+		})
+		parts := make([]string, len(days))
+		for i, weekday := range days {
+			parts[i] = names[weekday]
+		}
+		return strings.Join(parts, ", ")
+	}
+
+	// Konkretne daty: zakres od pierwszego do ostatniego dnia
+	first := toTime(event.Dates[0])
+	last := first
+	for _, d := range event.Dates[1:] {
+		t := toTime(d)
+		if t.Before(first) {
+			first = t
+		}
+		if t.After(last) {
+			last = t
+		}
+	}
+
+	if first.Format("2006-01-02") == last.Format("2006-01-02") {
+		return first.Format("2.01.2006")
+	}
+	if first.Year() == last.Year() {
+		return first.Format("2.01") + " – " + last.Format("2.01.2006")
+	}
+	return first.Format("2.01.2006") + " – " + last.Format("2.01.2006")
 }
